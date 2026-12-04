@@ -583,10 +583,11 @@ $("zba").onclick=applyBudget;$("zbi").addEventListener("keydown",e=>{if(e.key===
 // ---------- I-04: история последних 5 оценок ----------
 function histKey(o){return[o.d,o.a,o.rooms,o.y,o.fl,o.ft,o.w,o.r,o.lat,o.lon].join("|")}
 let srvHist=null; // история из аккаунта (если пользователь вошёл)
-function histGet(){return srvHist||store.get("ph_hist",[])}
+// у каждого аккаунта своя история: вошедший видит только историю с сервера, гость — оценки в этом браузере
+function histGet(){return user?(srvHist||[]):store.get("ph_hist",[])}
 function pushHistory(){const it={d:last.d,a:last.a,rooms:last.rooms,y:last.y,fl:last.fl,ft:last.ft,w:last.w,r:last.r,P:last.price,t:Date.now()};
  if(last.pt&&last.pt.map){it.lat=last.pt.lat;it.lon=last.pt.lon}
- const nh=[it,...store.get("ph_hist",[]).filter(o=>histKey(o)!==histKey(it))].slice(0,5);store.set("ph_hist",nh);
+ if(!user)store.set("ph_hist",[it,...store.get("ph_hist",[]).filter(o=>histKey(o)!==histKey(it))].slice(0,5));
  if(user){srvHist=[it,...(srvHist||[]).filter(o=>histKey(o)!==histKey(it))].slice(0,50);api("/api/v1/history",{method:"POST",body:it}).then(loadHist).catch(()=>{})}
  renderHistory()}
 function histRow(o,i){return`<div class="hi"><div><b>${fmt(o.P)}</b><span>${esc(TD(o.d))} · ${o.a} м² · ${o.rooms==4?"4+":o.rooms} ${T("комн.")} · ${o.fl}/${o.ft} ${T("эт.")} · ${o.y} ${T("г.")} · ${esc(T(o.w))}, ${esc(T(o.r))}</span></div><button class="btn o s hrep" data-i="${i}">${T("Повторить оценку")}</button></div>`}
@@ -800,8 +801,9 @@ $("ap").addEventListener("keydown",e=>{if(e.key==="Enter")$("ago").click()});
 // общий шаг после входа: сохранить сессию и перенести оценки из браузера в аккаунт
 async function afterLogin(r){token=r.token;user=r.user;store.set("ph_tok",token);
  const local=store.get("ph_hist",[]);if(local.length)await api("/api/v1/history/import",{method:"POST",body:{items:local}}).catch(()=>{});
+ store.set("ph_hist",[]);   // гостевые оценки перенесены в этот аккаунт и больше не достанутся другому
  await loadHist();renderAccount();renderFree();toast(Tf("Вы вошли как {n}",{n:user.name}))}
-$("aout").onclick=async()=>{try{await api("/api/v1/auth/logout",{method:"POST"})}catch(e){}token=null;user=null;srvHist=null;amode="login";store.set("ph_tok",null);renderHistory();renderAccount();renderFree();toast(T("Вы вышли из аккаунта"))};
+$("aout").onclick=async()=>{try{await api("/api/v1/auth/logout",{method:"POST"})}catch(e){}token=null;user=null;srvHist=null;amode="login";store.set("ph_tok",null);store.set("ph_hist",[]);renderHistory();renderAccount();renderFree();toast(T("Вы вышли из аккаунта"))};
 
 // ---------- новостройки ----------
 function nbItems(){const seen=new Set(),out=[];for(const x of [...srvNB,...(NBD.items||[])]){const k=(x.name+"|"+x.district).toLowerCase();if(!seen.has(k)){seen.add(k);out.push(x)}}return out}

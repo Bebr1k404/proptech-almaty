@@ -6,7 +6,7 @@ services:
     runtime: python
     plan: free
     region: frankfurt                 # ближайший к Казахстану регион Render
-    buildCommand: pip install fastapi uvicorn pydantic numpy
+    buildCommand: pip install "fastapi==0.115.6" "uvicorn==0.32.1" "pydantic==2.10.4" "numpy==2.1.3"
     startCommand: python build_html.py && uvicorn main:app --host 0.0.0.0 --port $PORT
     healthCheckPath: /api/v1/health
     envVars:

@@ -10,7 +10,7 @@
   feedback, contacts — сообщения об ошибке оценки и форма «Напишите нам».
 
 Модуль не зависит от FastAPI, поэтому полностью покрыт тестами tests/test_db.py.
-Администратор: e-mail из переменной окружения PROPTECH_ADMIN_EMAIL получает роль admin при регистрации,
+Администраторы: e-mail из переменной окружения PROPTECH_ADMIN_EMAIL (несколько — через запятую) получают роль admin при регистрации или входе,
 либо команда  python db.py make-admin name@mail.kz
 """
 from __future__ import annotations
@@ -337,11 +337,15 @@ def _new_session(con, user_id: int) -> str:
     return token
 
 
+def admin_emails() -> set[str]:
+    """Почты администраторов из PROPTECH_ADMIN_EMAIL; несколько адресов — через запятую."""
+    return {e.strip().lower() for e in os.environ.get("PROPTECH_ADMIN_EMAIL", "").split(",") if e.strip()}
+
+
 def register(con, req: RegisterRequest) -> dict:
     if con.execute("SELECT 1 FROM users WHERE email=?", (req.email,)).fetchone():
         raise DBError("Пользователь с таким e-mail уже зарегистрирован.", 409)
-    admin = os.environ.get("PROPTECH_ADMIN_EMAIL", "").strip().lower()
-    role = "admin" if admin and req.email == admin else req.role
+    role = "admin" if req.email in admin_emails() else req.role
     salt = secrets.token_bytes(16)
     with con:
         cur = con.execute("INSERT INTO users(email,name,role,pw_hash,salt,created) VALUES(?,?,?,?,?,?)",
@@ -355,6 +359,10 @@ def login(con, req: LoginRequest) -> dict:
     # одинаковое сообщение для неизвестного e-mail и неверного пароля
     if not row or not hmac.compare_digest(row["pw_hash"], _hash_pw(req.password, bytes.fromhex(row["salt"]))):
         raise DBError("Неверный e-mail или пароль.", 401)
+    if row["email"] in admin_emails() and row["role"] != "admin":   # почту добавили в список администраторов позже
+        with con:
+            con.execute("UPDATE users SET role='admin' WHERE id=?", (row["id"],))
+        row = con.execute("SELECT * FROM users WHERE id=?", (row["id"],)).fetchone()
     return {"token": _new_session(con, row["id"]), "user": _user(row)}
 
 
