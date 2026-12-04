@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PropTech Platform · оценка стоимости квартир в Алматы</title>
+<style>
+/* PropTech Platform v3.0 — Swiss fintech: плоские поверхности, тонкие границы, без теней и градиентов */
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#F5F5F3;--card:#FFFFFF;--tx:#111315;--mu:#5C626E;--bd:#E2E4E8;--bd2:#D5D8DF;--in:#F9F9FB;--inb:#DCDFE4;
+--ac:#111315;--ach:#262A30;--ac2:#EDEDEA;--hi:#FF4D1C;--hi2:#FFF0EB;--up:#1A7F52;--dn:#D2402B;--wa:#9A5B00;--wa2:#FFF6E5;
+--f:"Inter","Geist","Manrope",-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+--m:"JetBrains Mono","Geist Mono",ui-monospace,"SF Mono","Cascadia Mono",Consolas,"Liberation Mono",monospace;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0E0F11;--card:#16181B;--tx:#ECEDEF;--mu:#9AA0AA;--bd:#2A2D32;--bd2:#33373D;--in:#1B1D21;--inb:#33373D;--ac:#ECEDEF;--ach:#FFFFFF;--ac2:#212328;--hi:#FF5A2C;--hi2:#2A1A14;--up:#3CC48A;--dn:#FF6B57;--wa:#F2B85C;--wa2:#2A2110;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0E0F11;--card:#16181B;--tx:#ECEDEF;--mu:#9AA0AA;--bd:#2A2D32;--bd2:#33373D;--in:#1B1D21;--inb:#33373D;--ac:#ECEDEF;--ach:#FFFFFF;--ac2:#212328;--hi:#FF5A2C;--hi2:#2A1A14;--up:#3CC48A;--dn:#FF6B57;--wa:#F2B85C;--wa2:#2A2110;color-scheme:dark}
+html{scroll-padding-top:calc(70px + env(safe-area-inset-top,0px))}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 var(--f);-webkit-font-smoothing:antialiased}
+a{color:var(--tx);text-underline-offset:3px}
+.num,.mono{font-family:var(--m);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+/* шапка */
+header{position:sticky;top:0;z-index:15;background:var(--bg);border-bottom:1px solid var(--bd)}
+.w{max-width:1040px;margin:0 auto;padding:0 20px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;height:60px}
+.logo{white-space:nowrap;display:flex;align-items:center;gap:10px;font-weight:600;font-size:16px;letter-spacing:-.02em;color:var(--tx);text-decoration:none}
+.logo svg{flex:none}.logo b{font-weight:600;color:var(--tx)}
+.logo .v{font-family:var(--m);font-size:11px;color:var(--mu);border:1px solid var(--bd2);border-radius:4px;padding:1px 5px;font-weight:500}
+nav{display:flex;gap:2px;align-items:center}
+nav button{white-space:nowrap;border:0;background:none;color:var(--mu);font:inherit;font-size:14px;font-weight:500;padding:7px 11px;border-radius:8px;cursor:pointer}
+nav button:hover{color:var(--tx)}
+nav button.on{background:var(--ac);color:var(--card)}
+.tools{display:flex;gap:6px;align-items:center}
+.lang{display:flex;border:1px solid var(--bd2);border-radius:8px;overflow:hidden}
+.lang button{border:0;background:none;color:var(--mu);font:500 12px var(--m);padding:6px 8px;cursor:pointer}
+.lang button.on{background:var(--ac);color:var(--card)}
+.ib{width:34px;height:34px;padding:0;display:grid;place-items:center;border:1px solid var(--bd2);border-radius:8px;background:none;color:var(--tx);cursor:pointer}
+.acc{border:1px solid var(--bd2);background:var(--card);color:var(--tx);border-radius:8px;padding:6px 11px;font:inherit;font-size:13px;font-weight:500;cursor:pointer;display:inline-flex;gap:6px;align-items:center;max-width:150px}
+.acc span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--hi);flex:none}
+/* вступление */
+.hero{display:grid;grid-template-columns:1.55fr 1fr;gap:24px;align-items:start;margin:36px 0 24px}
+.hero h1{font-size:38px;line-height:1.08;margin:0 0 12px;letter-spacing:-.03em;font-weight:600;max-width:600px}
+.hero p{margin:0;color:var(--mu);font-size:16px;max-width:560px}
+.pills{display:flex;gap:6px;flex-wrap:wrap;margin-top:18px}
+.pills span{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--bd2);border-radius:999px;padding:4px 10px;font-size:12.5px;color:var(--tx);background:transparent}
+.pills svg{color:var(--mu)}
+.tick{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:16px 18px}
+.tick .th{display:flex;justify-content:space-between;align-items:center;font:500 11px var(--m);letter-spacing:.06em;color:var(--mu);text-transform:uppercase;padding-bottom:10px;border-bottom:1px solid var(--bd);margin-bottom:6px}
+.tick .th span{display:inline-flex;gap:7px;align-items:center}
+.tick .tr{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:6px 0;font-size:13px;line-height:20px;border-bottom:1px dashed var(--bd);position:relative;outline:none}
+.tick .tr span{cursor:help;text-decoration:underline dotted var(--bd2);text-underline-offset:3px}
+.tick .tr.on span{color:var(--tx)}
+.tick .tcap{font-size:12px;color:var(--mu);margin-top:8px;padding-top:8px;border-top:1px solid var(--bd);line-height:1.45;min-height:52px}
+.tick .tcap.tip{color:var(--tx)}
+.tick .tr:last-child{border-bottom:0}
+.tick .tr span{color:var(--mu)}.tick .tr b{font:500 13px/20px var(--m);font-variant-numeric:tabular-nums;white-space:nowrap}
+.tick .tr b.up{color:var(--hi)}
+h1{font-size:30px;margin:32px 0 6px;letter-spacing:-.03em;font-weight:600}p.sub{color:var(--mu);margin:0 0 20px}
+h2{font-size:16px;margin:0 0 4px;letter-spacing:-.02em;font-weight:600}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:24px;margin-bottom:14px}
+.hint{font-size:13px;color:var(--mu);margin:0 0 12px}
+.g{display:grid;grid-template-columns:repeat(2,1fr);gap:16px 20px}@media(max-width:640px){.g{grid-template-columns:1fr}}
+label{display:block;font-size:12.5px;color:var(--mu);margin-bottom:6px;font-weight:500}
+input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--inb);border-radius:8px;background:var(--in);color:var(--tx);font:inherit;font-size:15px}
+input[type=number],input[inputmode=numeric]{font-family:var(--m);font-variant-numeric:tabular-nums}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--ac)}
+input::placeholder,textarea::placeholder{color:#9AA0AA}
+.seg{display:flex;border:1px solid var(--inb);border-radius:8px;overflow:hidden}
+.seg button{flex:1;padding:10px 0;border:0;border-right:1px solid var(--inb);background:var(--bg);color:var(--tx);font:500 15px var(--m);cursor:pointer}
+.seg button:last-child{border-right:0}
+.seg button.on{background:var(--ac);color:var(--card);font-weight:700}
+.btn{background:var(--ac);color:var(--card);border:1px solid var(--ac);border-radius:10px;padding:11px 20px;font:inherit;font-weight:600;cursor:pointer}
+.btn:hover{background:var(--ach);border-color:var(--ach)}
+.btn.o{background:var(--card);color:var(--tx);border:1px solid var(--bd2)}.btn.o:hover{border-color:var(--tx)}
+.btn.r{background:none;color:var(--dn);border:1px solid var(--dn)}
+.btn.s{padding:7px 13px;font-size:13.5px;border-radius:8px}
+.btn:disabled{opacity:.5;cursor:default}
+#go{width:100%;margin-top:6px;padding:14px;font-size:16px}
+.err{color:var(--dn);font-size:13px;min-height:18px;margin-top:4px}
+.ok{color:var(--up)}
+.plabel{display:flex;justify-content:space-between;gap:10px;align-items:center;font:500 11px var(--m);letter-spacing:.06em;text-transform:uppercase;color:var(--mu)}
+.price{font:600 44px/1.05 var(--m);font-variant-numeric:tabular-nums;letter-spacing:-.04em;margin:8px 0 2px}
+.k{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--bd);border-radius:10px;margin-top:18px}@media(max-width:640px){.k{grid-template-columns:1fr}}
+.k div{padding:12px 14px;border-right:1px solid var(--bd)}.k div:last-child{border-right:0}
+@media(max-width:640px){.k div{border-right:0;border-bottom:1px solid var(--bd)}.k div:last-child{border-bottom:0}}
+.k div span{display:block;font-size:12px;color:var(--mu)}.k div b{font:600 16px var(--m);font-variant-numeric:tabular-nums}
+.pc{border-color:var(--tx);position:relative}
+.pc:before{content:"";position:absolute;left:24px;top:-1px;width:48px;height:2px;background:var(--hi)}
+.f{display:grid;grid-template-columns:minmax(120px,210px) 1fr 110px;gap:12px;align-items:center;font-size:14px;margin:9px 0}
+.bar{position:relative;height:10px;background:var(--ac2);border-radius:2px}.bar i{position:absolute;top:0;bottom:0;border-radius:2px}
+.bar:after{content:"";position:absolute;left:50%;top:-4px;bottom:-4px;width:1px;background:var(--tx)}
+.f em{font:500 13px var(--m);font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
+.note{font-size:12.5px;color:var(--mu);border-left:2px solid var(--hi);padding-left:10px}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:9px 8px;border-bottom:1px solid var(--bd);text-align:right}
+td{font-family:var(--m);font-variant-numeric:tabular-nums;font-size:13px}th:first-child,td:first-child{text-align:left;font-family:var(--f);font-size:14px}
+th{font-weight:500;color:var(--mu);font-size:12.5px}
+.tbl{overflow-x:auto}.hid{display:none!important}
+.ov{position:fixed;inset:0;background:rgba(17,19,21,.55);display:flex;align-items:center;justify-content:center;padding:16px;z-index:20}
+.ov .card{width:100%;max-width:440px;margin:0}
+.ov .card>b{font-size:17px;letter-spacing:-.02em}
+.bad{border-color:var(--dn)!important}
+.warn{font-size:13px;background:var(--wa2);color:var(--wa);border:1px solid color-mix(in srgb,var(--wa) 35%,transparent);border-radius:8px;padding:10px 12px;margin-top:12px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-start}.row>.grow{flex:1 1 200px;min-width:0}
+/* проверка цены объявления */
+.vd{margin-top:14px;border-radius:10px;padding:14px;border:1px solid}
+.vd b{display:block;font-size:16px}.vd small{display:block;color:var(--mu);margin-top:2px}
+.vd.below{background:var(--wa2);border-color:var(--wa);color:var(--wa)}
+.vd.fair{background:color-mix(in srgb,var(--up) 8%,var(--card));border-color:var(--up);color:var(--up)}
+.vd.above{background:var(--hi2);border-color:var(--dn);color:var(--dn)}
+.sc{position:relative;height:34px;margin:14px 4px 2px}
+.sc .tr{position:absolute;left:0;right:0;top:15px;height:4px;background:var(--bd)}
+.sc .bd{position:absolute;top:13px;height:8px;background:color-mix(in srgb,var(--up) 40%,transparent)}
+.sc .fc{position:absolute;top:8px;width:2px;height:18px;background:var(--tx);transform:translateX(-1px)}
+.sc .lm{position:absolute;top:10px;width:14px;height:14px;border-radius:50%;border:2px solid var(--card);transform:translateX(-7px);outline:1px solid var(--bd2)}
+.scl{position:relative;height:18px;font:12px var(--m);color:var(--mu)}.scl span{position:absolute;white-space:nowrap;transform:translateX(-50%)}
+.lg{font-size:12px;color:var(--mu);margin-top:6px;display:flex;gap:14px;flex-wrap:wrap}.lg i{display:inline-block;vertical-align:middle;margin-right:5px}
+/* сравнение с районом */
+.dpos{font-size:19px;font-weight:600;letter-spacing:-.02em;margin:4px 0 2px}
+.db{display:grid;grid-template-columns:120px 1fr 96px;gap:10px;align-items:center;font-size:13px;margin:7px 0}
+.db .t{height:8px;background:var(--ac2);position:relative;border-radius:2px}
+.db .t i{position:absolute;left:0;top:0;bottom:0;background:var(--bd2);border-radius:2px}
+.db.sel{font-weight:600}.db.sel .t i{background:var(--tx)}
+.db em{font:500 12.5px var(--m);font-style:normal;text-align:right;font-variant-numeric:tabular-nums;color:var(--mu)}.db.sel em{color:var(--tx)}
+.db .me{position:absolute;top:-4px;width:3px;height:16px;background:var(--hi);transform:translateX(-1px)}
+.cap{font-size:12px;color:var(--mu);margin:10px 0 0}
+/* подбор ЖК */
+.bud{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.bud b{font:600 26px var(--m);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.bud span{font-size:13px;color:var(--mu)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.chips button{border:1px solid var(--bd2);background:var(--card);color:var(--tx);border-radius:999px;padding:5px 12px;font:inherit;font-size:13.5px;cursor:pointer}
+.chips button:hover{border-color:var(--tx)}
+.chips button.on{background:var(--ac);border-color:var(--ac);color:var(--card)}
+.chips button.plus{font-family:var(--m);font-size:13px}
+input[type=range]{padding:0;border:0;background:none;accent-color:var(--tx);height:28px}
+.zl{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px}@media(max-width:640px){.zl{grid-template-columns:1fr}}
+.zi{border:1px solid var(--bd);border-radius:10px;padding:14px;background:var(--card);min-width:0;display:flex;flex-direction:column;gap:4px}
+.zi:hover{border-color:var(--bd2)}
+.zi .zh{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.zi h3{margin:0;font-size:15px;font-weight:600;letter-spacing:-.01em;display:flex;gap:6px;align-items:center;flex-wrap:wrap;overflow-wrap:anywhere}
+.zi .pr{font:600 18px var(--m);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.zi .bx{font:12.5px var(--m);color:var(--tx);font-variant-numeric:tabular-nums}
+.zi .mt{font-size:12.5px;color:var(--mu)}
+.zi a{font-size:13px;font-weight:500;margin-top:2px}
+.sim{flex:none;font:600 12px var(--m);border:1px solid var(--bd2);border-radius:6px;padding:2px 6px;white-space:nowrap}
+.sim.best{border-color:var(--hi);color:var(--hi)}
+.tag{font-size:11px;font-weight:500;border-radius:4px;padding:1px 6px;border:1px solid var(--bd2);color:var(--mu)}
+.tag.acc{border-color:var(--hi);color:var(--hi)}
+.tag.g{display:inline}
+.chk{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--tx);margin:0}.chk input{width:auto}
+.emp{border:1px dashed var(--bd2);border-radius:10px;padding:16px;text-align:center;color:var(--mu);margin-top:12px}
+.zn{margin-top:14px;border-top:1px solid var(--bd);padding-top:14px}
+.zn .btn{width:100%}
+.zsub{display:flex;justify-content:space-between;gap:10px;align-items:baseline;margin-top:14px;font-size:13px;color:var(--mu)}
+.zsub b{color:var(--tx);font-weight:600;font-size:14px}
+/* история */
+.hi{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--bd)}
+.hi:last-child{border-bottom:0}.hi div{min-width:0}.hi b{display:block;font-family:var(--m);font-variant-numeric:tabular-nums}.hi span{font-size:13px;color:var(--mu)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--tx);color:var(--card);padding:10px 16px;border-radius:8px;font-size:14px;opacity:0;transition:.2s;z-index:30;pointer-events:none;max-width:calc(100% - 32px)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@keyframes pop{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+#res>.card{animation:pop .25s ease both}
+/* подвал */
+footer{margin-top:40px;border-top:1px solid var(--bd);color:var(--mu);font-size:14px}
+.fg{display:grid;grid-template-columns:1.1fr 1fr 1.3fr;gap:32px;padding:32px 20px 22px}@media(max-width:760px){.fg{grid-template-columns:1fr}}
+footer h4{color:var(--tx);margin:0 0 12px;font:500 11px var(--m);letter-spacing:.06em;text-transform:uppercase}
+footer ul{list-style:none;margin:0;padding:0}footer li{margin:8px 0;overflow-wrap:anywhere;display:flex;gap:9px;align-items:center}
+footer li svg{flex:none;color:var(--mu)}
+.soc{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+.soc a{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--bd2);border-radius:999px;padding:5px 11px;color:var(--tx);text-decoration:none;font-size:12.5px}
+.soc a:hover{border-color:var(--tx)}
+footer input,footer textarea{margin-bottom:8px}
+.ver{border-top:1px solid var(--bd);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:14px 20px 26px;font:12px var(--m);color:var(--mu)}
+.fh{font-size:12px;color:var(--mu);margin-top:5px;line-height:1.4}
+.scope{display:flex;gap:9px;align-items:flex-start;font-size:13px;color:var(--tx);background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:10px 12px;margin-bottom:20px}
+.scope svg{flex:none;margin-top:2px;color:var(--hi)}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.acts .btn{display:inline-flex;align-items:center;gap:7px}
+.cnt{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:var(--hi);color:#fff;font:600 11px var(--m);line-height:1}
+nav .cnt{margin-left:6px}
+@keyframes fl{0%,100%{outline-color:transparent}30%{outline-color:var(--hi)}}
+.flash{outline:2px solid transparent;outline-offset:2px;animation:fl 1.4s ease}
+.secbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 2px 10px;font-size:13px;color:var(--mu)}
+.lnk{border:0;background:none;color:var(--tx);font:inherit;font-weight:600;cursor:pointer;padding:4px 0;text-decoration:underline;text-underline-offset:3px}
+.sec{padding:0}.sec h2{margin:0}
+.sh{display:flex;width:100%;align-items:center;justify-content:space-between;gap:12px;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;padding:16px 22px;border-radius:12px}
+.sh:focus-visible{outline:2px solid var(--tx);outline-offset:-2px}
+.sh .tt{display:block;font-size:16px;font-weight:600;letter-spacing:-.02em}
+.sh .ss{display:block;font-size:13.5px;font-weight:400;color:var(--mu);margin-top:2px}
+.sh .ch{flex:none;width:28px;height:28px;border-radius:6px;display:grid;place-items:center;border:1px solid var(--bd2);color:var(--tx);transition:transform .15s}
+.sec:not(.cl) .sh .ch{transform:rotate(180deg)}
+.sb{padding:0 22px 22px}.sec.cl .sb{display:none}
+.zhelp{margin-top:12px;border:1px solid var(--bd);background:var(--bg);border-radius:10px;padding:12px 14px}
+.zhelp b{display:block;font-size:14px;margin-bottom:8px;font-weight:600}
+.zhelp .chips{margin:0}
+.zhelp small{display:block;color:var(--mu);font-size:12px;margin-top:8px}
+/* v3.0: аккаунт, новостройки, объявления */
+.tabs2{display:flex;border-bottom:1px solid var(--bd);margin-bottom:16px;gap:4px}
+.tabs2 button{border:0;background:none;padding:9px 12px;font:inherit;font-size:14px;color:var(--mu);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs2 button.on{color:var(--tx);border-bottom-color:var(--tx);font-weight:600}
+.nb{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}@media(max-width:640px){.nb{grid-template-columns:1fr}}
+.nbi{border:1px solid var(--bd);border-radius:12px;background:var(--card);padding:16px;display:flex;flex-direction:column;gap:6px}
+.nbi .zh{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}.nbi h3{margin:0;font-size:16px;font-weight:600;letter-spacing:-.02em}
+.nbi .pr{font:600 17px var(--m);font-variant-numeric:tabular-nums}
+.nbi .mt{font-size:13px;color:var(--mu)}
+.nbi .st{display:flex;gap:6px;flex-wrap:wrap}
+.prog{height:4px;background:var(--ac2);border-radius:2px;overflow:hidden}.prog i{display:block;height:100%;background:var(--hi)}
+.flt{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;margin-bottom:14px}.flt>div{flex:1 1 160px}
+.adm{border:1px solid var(--bd);border-radius:10px;padding:12px 14px;margin:8px 0;display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.pill{font:500 11px var(--m);border:1px solid var(--bd2);border-radius:4px;padding:1px 6px;color:var(--mu)}
+.pill.pend{border-color:var(--wa);color:var(--wa)}.pill.ok{border-color:var(--up);color:var(--up)}.pill.no{border-color:var(--dn);color:var(--dn)}
+.srcs{font-size:12px;color:var(--mu);margin-top:14px}
+.tw{overflow-x:auto}.ut{width:100%;border-collapse:collapse;font-size:13px}.ut th{text-align:left;font:500 11.5px var(--m);color:var(--mu);border-bottom:1px solid var(--tx);padding:6px 8px;white-space:nowrap}.ut td{border-bottom:1px solid var(--bd);padding:7px 8px;white-space:nowrap}.ut td.n{font-family:var(--m);text-align:right}
+.mapw{grid-column:1/-1}.mapw .opt{font-weight:400;color:var(--mu)}
+.map{position:relative;height:320px;border:1px solid var(--bd2);border-radius:10px;overflow:hidden;background:#E9E7E1;cursor:grab;touch-action:none;user-select:none;outline:none}
+.map:focus{border-color:var(--tx)}#map{cursor:crosshair}.map .mt,.map .ml{position:absolute;inset:0}.map img{position:absolute;width:256px;height:256px;max-width:none;pointer-events:none}
+.map .st{position:absolute;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:#fff;border:2px solid #111315;pointer-events:none}
+.map .pin{position:absolute;width:18px;height:18px;margin:-18px 0 0 -9px;pointer-events:none}.map .pin i{display:block;width:18px;height:18px;border-radius:50% 50% 50% 0;background:#FF4D1C;transform:rotate(-45deg);border:2px solid #fff;box-sizing:border-box}
+.mz{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;border:1px solid var(--bd2);border-radius:8px;overflow:hidden;background:var(--card)}
+.mz button{width:32px;height:30px;border:0;background:var(--card);color:var(--tx);font:500 18px var(--f);cursor:pointer}.mz button+button{border-top:1px solid var(--bd)}
+.mattr{position:absolute;right:0;bottom:0;background:rgba(255,255,255,.8);font-size:10.5px;padding:1px 6px;color:#333}.mattr a{color:#333}
+.map .mk{position:absolute;transform:translate(-50%,-50%);min-width:22px;height:22px;padding:0 5px;border-radius:11px;border:2px solid #fff;background:#111315;color:#fff;font:600 11px var(--m);cursor:pointer;box-shadow:0 0 0 1px rgba(0,0,0,.15);z-index:2}
+.map .mk.best{background:#FF4D1C}.map .mk.done{background:#5C626E}.map .mk.on{outline:2px solid #FF4D1C;outline-offset:1px;z-index:3}
+.map .mtip{position:absolute;z-index:4;width:240px;background:var(--card);color:var(--tx);border:1px solid var(--bd2);border-radius:10px;padding:10px 12px;font-size:12.5px;line-height:1.45}
+.map .mtip b{font-weight:600}.map .mtip .p{font:600 14px var(--m)}
+.zmap{height:300px;margin:12px 0 4px}.bigmap{height:min(66vh,620px);margin-top:10px}.map .mk.dot{min-width:12px;width:12px;height:12px;padding:0;border-width:2px;background:#111315}.map .mk.dot.nb{background:#FF4D1C}.map .mk.dot.nbd{background:#5C626E}
+.locrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;border:1px solid var(--bd2);border-radius:10px;padding:10px 12px;background:var(--inp,#F9F9FB);font-size:13.5px;color:var(--mu)}.locrow svg{color:var(--mu);flex:none}.locrow b{color:var(--tx);font-weight:500}.nbmap{height:340px;margin-bottom:14px}
+.zi .num{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;border-radius:10px;background:#111315;color:#fff;font:600 11px var(--m);margin-right:6px;padding:0 4px;vertical-align:1px}
+.zi .num.best{background:#FF4D1C}
+.minfo{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;font-size:12.5px;color:var(--mu);margin-top:6px}.minfo b{color:var(--tx);font-weight:500}
+.free{font-size:13px;color:var(--mu);margin:10px 0 0;text-align:center}.free b{color:var(--tx);font-weight:600}.free a{color:var(--tx)}
+.lock{text-align:center;padding:34px 24px}.lock h2{margin:10px 0 6px}.lock p{color:var(--mu);margin:0 auto 18px;max-width:440px}
+.lock .row{justify-content:center}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+@media(max-width:1180px){.logo .v{display:none}nav button{padding:7px 8px}}@media(max-width:860px){.hero{grid-template-columns:1fr}.hero h1{font-size:30px}}
+@media(max-width:640px){header{position:static}.top{height:auto;padding:10px 0;flex-wrap:wrap}.price{font-size:34px}
+nav{order:3;width:100%;overflow-x:auto;gap:2px}nav button{padding:6px 9px;font-size:13.5px;white-space:nowrap}.sh{padding:14px 16px}.sb{padding:0 16px 16px}.card{padding:18px}
+.acts .btn{flex:1 1 calc(50% - 4px);justify-content:center;padding:9px 8px}.hero{margin-top:22px}}
+</style></head><body>
+<header><div class="w top"><a class="logo" href="#" id="home"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="6" fill="currentColor"/><path d="M7.5 14.2 14 8.5l6.5 5.7V20.5h-4.2v-4h-4.6v4H7.5z" fill="none" stroke="var(--card)" stroke-width="1.8" stroke-linejoin="round"/><circle cx="21" cy="7" r="2" fill="#FF4D1C"/></svg><span>PropTech Platform</span><span class="v">v3.0</span></a>
+<nav><button id="t1" class="on">Оценка</button><button id="t5">Новостройки</button><button id="t8">Карта</button><button id="t4" title="Последние оценки">История<span class="cnt hid" id="t4c"></span></button><button id="t2">О модели</button><button id="t3">Контакты</button></nav>
+<div class="tools"><div class="lang" id="lang" role="group" aria-label="Язык"><button data-l="ru" class="on">RU</button><button data-l="kk">KZ</button><button data-l="en">EN</button></div><button class="acc" id="accb"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span id="accn">Войти</span></button><button class="ib" id="th" title="Сменить тему" aria-label="Сменить тему"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button></div></div></header>
+<main class="w">
+<section id="p1">
+<div class="hero"><div><h1>Сколько на самом деле стоит квартира в Алматы?</h1>
+<p>Укажите параметры квартиры. Модель рассчитает рыночную цену, покажет, из чего она сложилась, проверит цену объявления и подберёт похожие квартиры в жилых комплексах.</p>
+<div class="pills"><span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>8 районов Алматы</span><span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg><b id="hpl" style="font-weight:400">Объявления</b></span><span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>SHAP-аналитика</span><span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>RU · KZ · EN</span></div></div>
+<div class="tick" aria-label="Индекс рынка"><div class="th"><span><i class="dot"></i>Almaty index</span><span id="tkp">ML v3.0</span></div><div id="tk"></div><div class="tcap" id="tkc"></div></div></div>
+<div id="form" class="card"><div class="scope" id="scope"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 11v6M12 7.5v.5"/></svg><span data-ih>Сервис оценивает <b>квартиры в многоквартирных домах</b> Алматы. Частные дома, дачи и коммерческая недвижимость не оцениваются.</span></div><div class="g">
+<div><label for="district">Район</label><select id="district"></select></div>
+<div><label for="area">Общая площадь, м²</label><input id="area" type="number" step="0.1" min="17" max="250" inputmode="decimal" placeholder="например, 62"></div>
+<div><label>Комнат</label><div class="seg" id="rooms"><button data-v="1">1</button><button data-v="2" class="on">2</button><button data-v="3">3</button><button data-v="4">4+</button></div></div>
+<div><label for="year">Год постройки</label><input id="year" type="number" step="1" min="1960" max="2026" inputmode="numeric" placeholder="например, 2015"></div>
+<div><label for="floor">Этаж квартиры</label><input id="floor" type="number" step="1" min="1" max="21" inputmode="numeric" placeholder="например, 5" aria-describedby="floor_h"><div class="fh" id="floor_h">На каком этаже находится квартира.</div></div>
+<div><label for="ft">Этажность дома (всего этажей)</label><input id="ft" type="number" step="1" min="1" max="21" inputmode="numeric" placeholder="например, 9" aria-describedby="ft_h"><div class="fh" id="ft_h">Сколько этажей во всём доме. Нужна, чтобы учесть первый и последний этаж — такие квартиры обычно дешевле.</div></div>
+<div class="mapw"><label>Где находится дом <span class="opt">— необязательно, но точнее</span></label>
+<div class="locrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+<span id="mtxt" class="grow">Точка не выбрана — модель возьмёт типичное расположение для района.</span><button type="button" class="btn o s" id="mgo">Указать на карте</button><button type="button" class="lnk hid" id="mclr">Убрать</button></div></div>
+<div><label for="wall">Материал стен</label><select id="wall"></select></div>
+<div><label for="ren">Состояние ремонта</label><select id="ren"></select></div>
+</div><div class="err" id="err"></div><button class="btn" id="go">Рассчитать стоимость</button><p class="free hid" id="free"></p></div>
+<div id="res" class="hid">
+<div class="card pc"><div class="plabel"><span>Прогнозная рыночная стоимость</span><span id="rid"></span></div>
+<div class="price" id="rp"></div><div id="rw" class="warn hid"></div>
+<div class="k"><div><span>Цена за м²</span><b id="rs"></b></div><div><span>Вероятный диапазон (90%)</span><b id="ri"></b></div><div><span>Типичная цена по рынку</span><b id="rb"></b></div></div>
+<div class="acts" id="acts"><button class="btn s" id="cp"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>Скопировать результат</button><button class="btn o s" id="hgo"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>История оценок<span class="cnt" id="hcnt">0</span></button><button class="btn o s" id="again">Оценить другой объект</button><button class="btn r s" id="rep">Сообщить об ошибке</button></div></div>
+<div class="secbar"><span>Подробности оценки — нажмите на раздел, чтобы открыть его</span><button class="lnk" id="sall">Развернуть все</button></div>
+<div class="card sec cl" id="lcard" data-sec="lp"><h2><button class="sh" aria-expanded="false" aria-controls="lcard_b"><span><span class="tt">Стоит ли покупать?</span><span class="ss" id="lcard_s"></span></span><span class="ch" aria-hidden="true">▾</span></button></h2><div class="sb" id="lcard_b"><p class="hint">Введите цену из объявления — сравним её с прогнозом и вероятным диапазоном модели.</p>
+<div class="row"><div class="grow"><label for="lp">Цена из объявления, ₸</label><input id="lp" type="text" inputmode="numeric" autocomplete="off" placeholder="например, 79 500 000"></div><button class="btn" id="lc" style="margin-top:22px">Проверить</button></div>
+<div class="err" id="le"></div><div id="lv" class="hid"></div></div></div>
+<div class="card sec cl" id="zk" data-sec="zk"><h2><button class="sh" aria-expanded="false" aria-controls="zk_b"><span><span class="tt">Где купить за эту сумму</span><span class="ss" id="zk_s"></span></span><span class="ch" aria-hidden="true">▾</span></button></h2><div class="sb" id="zk_b"><p class="hint">Сначала жилые комплексы вашего района, самые похожие на вашу квартиру по площади, году постройки и цене. Цена не выше бюджета и не ниже него более чем на 4 млн ₸.</p>
+<div class="bud"><b id="zb"></b><span id="zr"></span></div>
+<input id="zs" type="range" aria-label="Бюджет">
+<div class="chips" id="zsteps"><button data-d="-1000000">−1 млн</button><button class="plus" data-d="1000000">+1 млн</button><button class="plus" data-d="3000000">+3 млн</button><button class="plus" data-d="5000000">+5 млн</button><button class="plus" data-d="10000000">+10 млн</button><button id="zreset" data-d="0">К оценке</button></div>
+<div class="row"><div class="grow"><label for="zbi">Свой бюджет, ₸</label><input id="zbi" type="text" inputmode="numeric" autocomplete="off" placeholder="например, 35 000 000"></div><button class="btn o" id="zba" style="margin-top:22px">Применить</button></div>
+<div class="err" id="zbe"></div>
+<div class="chips" id="zrooms"><button data-v="0">Любые</button><button data-v="1">1 комн.</button><button data-v="2">2 комн.</button><button data-v="3">3 комн.</button><button data-v="4">4+ комн.</button></div>
+<div class="zsub" id="zhd"><b id="zht"></b><span id="zhc"></span></div>
+<div id="zmap" class="zmap"></div><p class="cap" id="zmcap" style="margin:0 0 6px"></p>
+<div id="zl" class="zl"></div><div id="ze" class="emp hid"></div>
+<p style="text-align:center;margin:12px 0 0"><button class="btn o s hid" id="zmore">Показать ещё</button></p>
+<div class="zn hid" id="zn"><button class="btn o" id="znb"></button><div id="znl" class="hid"><div class="zsub"><b id="znt"></b><span id="znc"></span></div><div class="zl" id="znz"></div></div></div>
+<div class="zhelp hid" id="zhelp"><b>Не подошёл ни один вариант? Добавьте к бюджету:</b><div class="chips" id="zadd"></div><small>В скобках — сколько новых жилых комплексов появится в списке.</small></div>
+<p class="cap" id="zsrc"></p></div></div>
+<div class="card sec cl" id="dc" data-sec="dc"><h2><button class="sh" aria-expanded="false" aria-controls="dc_b"><span><span class="tt">Как это соотносится с районом</span><span class="ss" id="dc_s"></span></span><span class="ch" aria-hidden="true">▾</span></button></h2><div class="sb" id="dc_b">
+<div class="dpos" id="dct"></div><div class="hint" id="dca" style="margin:0 0 8px"></div><div id="dbars"></div>
+<p class="cap" id="dcn">Средние рассчитаны моделью на синтетических данных и носят ориентировочный характер.</p></div></div>
+<div class="card sec cl" id="fk" data-sec="fk"><h2><button class="sh" aria-expanded="false" aria-controls="fk_b"><span><span class="tt">Ключевые факторы цены</span><span class="ss" id="fk_s"></span></span><span class="ch" aria-hidden="true">▾</span></button></h2><div class="sb" id="fk_b"><div style="font-size:13px;color:var(--mu);margin-bottom:8px">Вклад каждого признака относительно типичной квартиры (значения Шепли, SHAP). Зелёный — повышает цену, красный — понижает.</div><div id="fl"></div></div></div>
+<p class="note">Оценка носит справочно-аналитический характер и не заменяет отчёт лицензированного оценщика.</p>
+</div>
+</section>
+<section id="p7" class="hid"><h1>История оценок</h1><p class="sub" id="hsub">Все ваши оценки в одном месте: нажмите «Повторить оценку», чтобы снова открыть расчёт.</p>
+<div id="hlock" class="card lock hid"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+<h2>История сохраняется в аккаунте</h2><p>Войдите или зарегистрируйтесь — это бесплатно. Оценки, сделанные сейчас, перенесутся в аккаунт и будут доступны на любом устройстве.</p>
+<p class="hint hid" id="hoff">Сейчас сервер недоступен: вход и регистрация работают на сайте, открытом по ссылке.</p><div class="row"><button class="btn" id="hlog">Войти или зарегистрироваться</button></div></div>
+<div id="hist" class="card hid"><div class="row" style="justify-content:space-between;align-items:center"><h2 id="hh">Последние оценки</h2><button class="btn o s" id="hclr">Очистить</button></div><div id="hl"></div></div>
+<div id="hemp" class="card emp hid">Пока пусто. Сделайте оценку, и она появится здесь.</div></section>
+<section id="p2" class="hid"><h1>О модели</h1><p class="sub">Все значения ниже получены на тестовой выборке (20% реальных объявлений), которую модель не видела при обучении.</p>
+<div class="card tbl"><table id="mt"></table></div>
+<div class="card" id="mi"></div><div class="card" id="ms"></div></section>
+<section id="p5" class="hid"><h1>Новостройки</h1><p class="sub">Жилые комплексы, которые строятся или недавно сданы. Квартиру в строящемся доме можно купить заранее, на этапе строительства.</p>
+<div class="flt"><div><label for="nbd">Район</label><select id="nbd"></select></div><div><label for="nbs">Статус</label><select id="nbs"><option value="">Все</option><option value="construction">Строится</option><option value="done">Сдан</option></select></div><div><label for="nbo">Сортировка</label><select id="nbo"><option value="deadline">По сроку сдачи</option><option value="price">Сначала дешевле</option><option value="name">По названию</option></select></div></div>
+<div id="nbmap" class="nbmap"></div><p class="cap" id="nbmcap" style="margin:-8px 0 12px"></p>
+<div class="nb" id="nbl"></div><div class="emp hid" id="nbe">По выбранным условиям новостроек нет.</div>
+<div class="card" style="margin-top:16px"><div class="row" style="justify-content:space-between;align-items:center"><div class="grow"><h2>Вы застройщик?</h2><p class="hint" style="margin:0">Разместите свой жилой комплекс. После проверки модератором он появится в этом разделе.</p></div><button class="btn" id="addb">Разместить объявление</button></div></div>
+<p class="srcs" id="nbsrc"></p></section>
+<section id="p8" class="hid"><h1>Карта</h1><p class="sub">Нажмите на дом, чтобы указать, где находится квартира, — модель учтёт расстояние до центра и метро. На карте также жилые комплексы с объявлениями и новостройки.</p>
+<div class="chips" id="mlayers"><button data-l="zk" class="on">ЖК с объявлениями</button><button data-l="nb" class="on">Новостройки</button></div>
+<div id="map" class="bigmap" tabindex="0" aria-label="Карта Алматы: нажмите, чтобы указать дом"></div>
+<div class="minfo"><span id="mtxt2">Точка не выбрана.</span><span class="row" style="gap:8px"><button type="button" class="lnk hid" id="mclr2">Убрать точку</button><button type="button" class="btn s hid" id="muse">Перейти к оценке</button></span></div>
+<p class="cap" id="mlegend"></p></section>
+<section id="p6" class="hid"><h1 id="acch">Аккаунт</h1><p class="sub" id="accs">Войдите, чтобы история оценок сохранялась в аккаунте и была доступна на любом устройстве.</p>
+<div id="auth" class="card" style="max-width:460px"><div class="tabs2" id="atabs"><button data-m="login" class="on">Вход</button><button data-m="reg">Регистрация</button></div>
+<div id="aname" class="hid"><label for="an">Имя</label><input id="an" maxlength="60" autocomplete="name"></div>
+<div style="margin-top:12px"><label for="ae">E-mail</label><input id="ae" type="email" maxlength="120" autocomplete="email"></div>
+<div style="margin-top:12px"><label for="ap">Пароль</label><input id="ap" type="password" maxlength="128" autocomplete="current-password"><div class="fh" id="aph">Не короче 8 символов.</div></div>
+<div id="arole" class="hid" style="margin-top:12px"><label for="ar">Я</label><select id="ar"><option value="buyer">Покупатель</option><option value="developer">Застройщик</option></select></div>
+<div class="err" id="aerr"></div><button class="btn" id="ago" style="width:100%">Войти</button>
+<p class="cap" id="aoff"></p></div>
+<div id="prof" class="hid"><div class="card"><div class="row" style="justify-content:space-between;align-items:center"><div class="grow"><div class="plabel">Профиль</div><h2 id="pn" style="margin-top:6px"></h2><div class="hint" id="pe" style="margin:0"></div></div><button class="btn o s" id="aout">Выйти</button></div></div>
+<div class="card"><div class="row" style="justify-content:space-between;align-items:center"><div class="grow"><h2>История оценок</h2><p class="hint" style="margin:0" id="phn"></p></div><button class="btn o s" id="phgo">Открыть историю</button></div></div>
+<div class="card" id="myl"><h2>Мои объявления</h2><div id="mylist"></div><button class="btn s" id="addb2" style="margin-top:10px">Разместить объявление</button></div>
+<div class="card hid" id="adm"><h2>Модерация объявлений</h2><div id="admlist"></div></div>
+<div class="card hid" id="ausers"><h2>Пользователи сайта</h2><p class="hint" id="aucnt" style="margin:4px 0 8px"></p><div class="tw"><table class="ut"><thead><tr><th>Имя</th><th>E-mail</th><th>Роль</th><th>Оценок</th><th>Объявлений</th><th>Дата</th></tr></thead><tbody id="aulist"></tbody></table></div></div>
+<div class="card hid" id="amarket"><h2>База объявлений</h2><div id="amk"></div></div></div></section>
+</main>
+<div id="ov" class="ov hid"><div class="card"><b>Сообщить об ошибке оценки</b>
+<div style="margin:12px 0"><label for="ep">Ожидаемая стоимость, ₸</label><input id="ep" type="number" min="0" inputmode="numeric"></div>
+<div style="margin-bottom:12px"><label for="ec">Что учтено неверно (до 500 символов) <span id="cc">0/500</span></label><textarea id="ec" rows="4" maxlength="500"></textarea></div>
+<div style="margin-bottom:6px"><label for="em">E-mail для уточнений</label><input id="em" type="email"></div>
+<div class="err" id="fe"></div><p style="display:flex;gap:10px;margin:8px 0 0"><button class="btn" id="fs">Отправить</button><button class="btn o" id="fc">Закрыть</button></p></div></div>
+<div id="ovf" class="ov hid"><div class="card lock" style="max-width:460px"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+<h2 id="ovft">Бесплатные оценки закончились</h2><p class="hint hid" id="ovfoff">Сейчас сервер недоступен: вход и регистрация работают на сайте, открытом по ссылке.</p><p id="ovfp">Вы сделали 3 бесплатные оценки. Войдите или зарегистрируйтесь — это бесплатно: оценки станут без ограничений, а история сохранится в аккаунте.</p>
+<div class="row"><button class="btn" id="ovfgo">Войти или зарегистрироваться</button><button class="btn o" id="ovfc">Позже</button></div></div></div>
+<div id="ovl" class="ov hid"><div class="card" style="max-width:600px;max-height:92vh;overflow:auto"><b>Разместить жилой комплекс</b><p class="hint" style="margin:6px 0 14px">Объявление проверит модератор. Укажите данные так, как они указаны в договоре или на сайте застройщика.</p>
+<div class="g"><div><label for="lz">Название ЖК</label><input id="lz" maxlength="80"></div><div><label for="ldv">Застройщик</label><input id="ldv" maxlength="80"></div>
+<div><label for="ld">Район</label><select id="ld"></select></div><div><label for="lst">Статус</label><select id="lst"><option value="construction">Строится</option><option value="done">Сдан</option></select></div>
+<div><label for="ldl">Срок сдачи</label><input id="ldl" maxlength="20" placeholder="например, IV кв. 2027"></div><div><label for="lpr">Цена от, ₸</label><input id="lpr" type="text" inputmode="numeric" placeholder="например, 25 000 000"></div>
+<div><label for="lppm">Цена за м² от, ₸</label><input id="lppm" type="text" inputmode="numeric" placeholder="например, 550 000"></div><div><label for="lrm">Комнатность</label><input id="lrm" maxlength="20" placeholder="например, 1–4"></div>
+<div><label for="lcl">Класс жилья</label><select id="lcl"><option>комфорт</option><option>бизнес</option><option>премиум</option><option>эконом</option></select></div><div><label for="lurl">Сайт или телефон отдела продаж</label><input id="lurl" maxlength="200"></div></div>
+<div style="margin-top:14px"><label for="lds">Описание</label><textarea id="lds" rows="3" maxlength="600"></textarea></div>
+<div class="err" id="lerr"></div><div class="row"><button class="btn" id="lsend">Отправить на проверку</button><button class="btn o" id="lcan">Отмена</button></div></div></div>
+<footer id="contacts"><div class="w fg">
+<div><div class="logo" style="margin-bottom:10px"><span>PropTech Platform</span></div>
+<p style="margin:0">Интеллектуальная оценка стоимости квартир в Алматы на основе машинного обучения.</p>
+<div class="soc" id="soc">
+<a href="#contacts" data-net="Instagram" title="Instagram @proptech.platform"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>@proptech.platform</a>
+<a href="#contacts" data-net="Telegram" title="Telegram @proptech_platform"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13 1.4 11.5c-1-.3-1-1 .2-1.5L20.5 2.9c.9-.3 1.6.2 1.4 1.4z"/></svg>@proptech_platform</a>
+<a href="#contacts" data-net="YouTube" title="YouTube PropTech Platform"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.8 15.1V8.9L15.5 12z"/></svg>PropTech Platform</a>
+<a href="#contacts" data-net="TikTok" title="TikTok @proptech.kz"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.3v12.4a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.5a6 6 0 1 0 5.1 5.9V9.1a7.5 7.5 0 0 0 4.4 1.4V7.2a4.3 4.3 0 0 1-3.3-1.4z"/></svg>@proptech.kz</a>
+</div></div>
+<div><h4>Контакты</h4><ul>
+<li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><a href="mailto:hello@proptech-platform.kz">hello@proptech-platform.kz</a></li>
+<li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span>+7 (777) 000-24-24</span></li>
+<li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>г. Алматы, Алмалинский район</span></li>
+<li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Поддержка: Пн–Пт, 9:00–18:00 (сайт работает круглосуточно)</span></li></ul></div>
+<div><h4>Напишите нам</h4>
+<input id="wn" placeholder="Ваше имя" maxlength="60" aria-label="Ваше имя">
+<input id="wc" placeholder="E-mail или телефон" maxlength="200" aria-label="E-mail или телефон">
+<textarea id="wm" rows="3" maxlength="1000" placeholder="Вопрос, предложение или отзыв" aria-label="Сообщение"></textarea>
+<button class="btn s" id="ws">Отправить</button><div class="err" id="we"></div></div>
+</div><div class="ver"><span id="ver">© 2026 PropTech Platform · версия 3.0 · Все права защищены</span><span id="apist"></span></div></footer>
+<div id="toast" class="toast" role="status"></div>
+<script>
+const M=__MODEL__,K=(K0=>{if(K0.rows)K0.items=K0.rows.map(r=>({z:K0.zk[r[0]],d:K0.dn[r[1]],r:r[2],a:r[3],p:r[4],y:r[5]||null,ot:!!r[6],s:K0.sn[r[7]]}));return K0})(__LISTINGS__),I18N=__I18N__,NBD=__NEWBUILDS__,API_URL=__API_URL__,LIM=__LIMITS__,MK=__MARKET__,$=i=>document.getElementById(i),fmt=n=>Math.round(n).toLocaleString("ru-RU")+" ₸";
+// ---------- v3.0: три языка (ru / kk / en). Ключ словаря — исходная русская строка ----------
+let LANG=(()=>{try{return localStorage.getItem("ph_lang")||"ru"}catch(e){return "ru"}})();if(!["ru","kk","en"].includes(LANG))LANG="ru";
+const T=s=>LANG==="ru"?s:((I18N[LANG]||{})[s]??s);
+const Tf=(s,v)=>T(s).replace(/\{(\w+)\}/g,(_,k)=>v[k]);
+const TD=d=>T(d);const Tc=()=>LANG==="en"?"complexes":T("ЖК");const LOC=()=>"ru-RU";
+function plural(n,f){if(LANG==="en")return T(f[2]);if(LANG==="kk")return T(f[2]);const m=n%10,c=n%100;return m==1&&c!=11?f[0]:m>=2&&m<=4&&(c<10||c>=20)?f[1]:f[2]}
+const jr=(x,nd=0)=>{const f=10**nd;return Math.floor(x*f+.5)/f};  // как js_round в core.py
+// расположение: те же формулы, что geo_features() в core.py
+const METRO_N=["Райымбек батыра","Жибек Жолы","Алмалы","Абая","Байконур","Театр им. М. Ауэзова","Алатау","Сайран","Москва","Сарыарка","Бауыржан Момышулы"];
+function km(a1,o1,a2,o2){const r=Math.PI/180,p1=a1*r,p2=a2*r,a=Math.sin((p2-p1)/2)**2+Math.cos(p1)*Math.cos(p2)*Math.sin((o2-o1)*r/2)**2;return 6371*2*Math.asin(Math.sqrt(a))}
+function nearMetro(la,lo){let b=0,bd=1e9;(M.metro||[]).forEach((m,i)=>{const d=km(la,lo,m[0],m[1]);if(d<bd){bd=d;b=i}});return{name:METRO_N[b],km:bd}}
+function geoF(la,lo){return[jr(la,5),jr(lo,5),jr(km(la,lo,M.center[0],M.center[1]),3),jr(nearMetro(la,lo).km,3)]}
+const fmtM=n=>(n/1e6).toLocaleString("ru-RU",{maximumFractionDigits:1})+" "+T("млн")+" ₸";
+const num=s=>{s=String(s).replace(/[\s  ]/g,"").replace(",",".");return s===""?NaN:+s};
+const sgn=v=>(v>0?"+":v<0?"−":"")+Math.abs(v).toLocaleString("ru-RU");
+const SB=()=>({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const gated=()=>!user&&!window.PH_TEST;   // без входа: 3 бесплатные оценки и закрытая история — и с сервером, и без
+let apiOK=false,user=null,token=store.get("ph_tok",null),srvNB=[],cfg={free_estimates:3};
+const tr=(T,x)=>{let n=0;while(T.f[n]>=0)n=x[T.f[n]]<=T.t[n]?T.l[n]:T.r[n];return T.v[n]};
+const pred=x=>{let s=M.init;for(const T of M.trees)s+=tr(T,x);return s};
+// v3.0: игроки Шепли — группы признаков (четыре признака расположения считаются одним игроком «Расположение»)
+const GR=M.groups||[0,1,2,3,4,5,6,7].map(i=>[i]),FG=[];GR.forEach((g,j)=>g.forEach(i=>FG[i]=j));
+function shap(x){const n=GR.length,N=1<<n,v=[];
+ for(let m=0;m<N;m++){let s=0;for(const b of M.bg)s+=pred(x.map((xi,i)=>m>>FG[i]&1?xi:b[i]));v[m]=s/M.bg.length}
+ const f=[1];for(let i=1;i<=n;i++)f[i]=f[i-1]*i;const phi=Array(n).fill(0);
+ for(let i=0;i<n;i++)for(let m=0;m<N;m++){if(m>>i&1)continue;let k=0;for(let j=0;j<n;j++)k+=m>>j&1;phi[i]+=f[k]*f[n-k-1]/f[n]*(v[m|1<<i]-v[m])}
+ return{phi,base:v[0],full:v[N-1]}}
+// I-01: та же формула, что listing_verdict() в core.py
+function verdict(price,lo,hi,L){const dev=jr((L-price)/price*100,1);let code,text;
+ if(L<lo){code="below";text="Ниже рынка — стоит присмотреться (проверьте документы и состояние)"}
+ else if(L>hi){code="above";text="Цена завышена на "+jr(dev)+" % — есть смысл торговаться"}
+ else{code="fair";text="Соответствует рынку"}
+ return{deviation_pct:dev,verdict:text,verdict_code:code}}
+// I-02: как district_position() в core.py
+function districtPos(ppm,d){const avg=M.district_ppm[d],diff=jr((ppm/avg-1)*100,1),n=jr(Math.abs(diff));
+ return{district:d,avg_ppm:avg,diff_pct:diff,text:n==0?"на уровне среднего по району":"на "+n+" % "+(diff>0?"дороже":"дешевле")+" среднего по району"}}
+// I-06 / v3.0: как match_complexes() в core.py — подбор ЖК методом ближайших соседей (kNN)
+const WINDOW=4e6,NEIGH=__NEIGHBORS__;
+function lDist(it,b,a,y){let d=0;if(a)d+=1.0*Math.abs(it.a-a)/a;if(y)d+=it.y?0.5*Math.abs(it.y-y)/10:0.25;d+=0.5*(b-it.p)/b;return d}
+const simPct=d=>Math.floor(100*Math.exp(-1.5*d)+0.5);
+function groupZ(list,b,a,y){const G={};
+ for(const it of list){const d=lDist(it,b,a,y),g=G[it.z]||(G[it.z]={name:it.z,district:it.d,prices:[],rooms:new Set,areas:[],years:new Set,from_price:false,best:null,d:null});
+  g.prices.push(it.p);g.rooms.add(it.r);g.areas.push(it.a);if(it.y)g.years.add(it.y);g.from_price=g.from_price||it.ot;if(g.d===null||d<g.d){g.d=d;g.best=it}}
+ const out=Object.values(G).map(g=>({name:g.name,district:g.district,min_price:Math.min(...g.prices),max_price:Math.max(...g.prices),count:g.prices.length,
+  rooms:[...g.rooms].sort(),area:[Math.min(...g.areas),Math.max(...g.areas)],year:g.years.size?Math.max(...g.years):null,from_price:g.from_price,
+  best:{area:g.best.a,price:g.best.p,year:g.best.y,rooms:g.best.r},distance:g.d,similarity:simPct(g.d)}));
+ out.sort((p,q)=>p.distance-q.distance||(p.name<q.name?-1:p.name>q.name?1:0));return out}
+function matchComplexes(budget,rooms,district,area,year){const lo=budget-WINDOW,fit=it=>(!rooms||it.r==rooms)&&it.p>=lo&&it.p<=budget;
+ const nd=district?(NEIGH[district]||[]):[];
+ const main=K.items.filter(it=>fit(it)&&(!district||it.d==district)),near=K.items.filter(it=>fit(it)&&nd.includes(it.d));
+ let nx=null;for(const it of K.items)if((!rooms||it.r==rooms)&&(!district||it.d==district)&&it.p>budget&&(!nx||it.p<nx.p))nx=it;
+ return{budget:Math.round(budget),range:[Math.round(Math.max(lo,0)),Math.round(budget)],complexes:groupZ(main,budget,area,year),nearby:groupZ(near,budget,area,year),nearby_districts:nd,
+  next_above:nx&&{name:nx.z,price:nx.p,extra:nx.p-Math.round(budget)}}}
+
+function fillSelects(){for(const [id,o] of [["district",M.D],["wall",M.W],["ren",M.R],["ld",M.D]]){const el=$(id),v=el.value;el.innerHTML=Object.keys(o).map(k=>`<option value="${k}">${esc(T(k))}</option>`).join("");if(v)el.value=v}}
+fillSelects();
+$("ren").value="евроремонт";let rooms=2,last=null;
+const setRooms=v=>{rooms=+v;[...$("rooms").children].forEach(c=>c.classList.toggle("on",+c.dataset.v===rooms))};
+$("rooms").onclick=e=>{const b=e.target.closest("button");if(b)setRooms(b.dataset.v)};
+function tab(k){for(const i of [1,2,5,6,7,8]){$("p"+i).classList.toggle("hid",k!=i);const t=$(i==7?"t4":"t"+i);if(t)t.classList.toggle("on",k==i)}if(k==5)renderNB();if(k==6)renderAccount();if(k==7)renderHistory();if(k==8)openMapTab();scrollTo({top:0})}
+$("t1").onclick=()=>tab(1);$("t2").onclick=()=>tab(2);$("t5").onclick=()=>tab(5);$("accb").onclick=()=>tab(6);$("home").onclick=e=>{e.preventDefault();tab(1)};$("t3").onclick=()=>$("contacts").scrollIntoView(SB());
+// v2.2 (О-3): история доступна из шапки и из карточки результата
+// v3.0: история — отдельная вкладка, как «Новостройки»
+function goHistory(){tab(7)}
+$("t4").onclick=goHistory;
+// тема: светлая / тёмная, выбор запоминается
+const th=store.get("ph_theme",null);if(th)document.documentElement.dataset.theme=th;
+$("th").onclick=()=>{const dark=getComputedStyle(document.documentElement).colorScheme.includes("dark");const t=dark?"light":"dark";document.documentElement.dataset.theme=t;store.set("ph_theme",t)};
+let toastT;function toast(t){const e=$("toast");e.textContent=t;e.classList.add("on");clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove("on"),2200)}
+const hasK=K.items&&K.items.length;
+
+// ---------- v2.2 (О-1): сворачиваемые разделы результата ----------
+// По умолчанию под ценой видны только заголовки разделов с кратким итогом; выбор пользователя запоминается.
+const SECS=["lp","zk","dc","fk"],LP_HINT="Введите цену из объявления — проверим, не завышена ли она";
+let secOpen=store.get("ph_sec",{});
+function applySec(){document.querySelectorAll(".sec").forEach(s=>{const o=!!secOpen[s.dataset.sec];s.classList.toggle("cl",!o);s.querySelector(".sh").setAttribute("aria-expanded",String(o))});
+ $("sall").textContent=T(SECS.every(k=>secOpen[k])?"Свернуть все":"Развернуть все")}
+function setSum(k,t){document.querySelector(`.sec[data-sec="${k}"] .ss`).textContent=t}
+document.querySelectorAll(".sec .sh").forEach(b=>b.onclick=()=>{const k=b.closest(".sec").dataset.sec;secOpen[k]=!secOpen[k];store.set("ph_sec",secOpen);applySec()});
+$("sall").onclick=()=>{const all=SECS.every(k=>secOpen[k]);SECS.forEach(k=>secOpen[k]=!all);store.set("ph_sec",secOpen);applySec()};
+applySec();
+
+$("go").onclick=()=>{const a=+$("area").value,y=+$("year").value,fl=+$("floor").value,ft=+$("ft").value;let e="",bad=null;
+ ["area","year","floor","ft"].forEach(i=>$(i).classList.remove("bad"));
+ const e0=checkField("area")||(a/rooms<LIM.area_per_room&&Tf("Площадь слишком мала для {r} комн.: нужно не менее {n} м² на комнату.",{r:rooms==4?"4+":rooms,n:LIM.area_per_room}))||"";
+ if(e0){e=e0;bad="area"}else for(const i of ["year","ft","floor"]){const m=checkField(i);if(m){e=m;bad=i;break}}
+ $("err").textContent=e;if(e){$(bad).classList.add("bad");$(bad).focus();return}
+ if(freeGate()&&freeUsed()>=cfg.free_estimates){$("ovfoff").classList.toggle("hid",apiOK);$("ovf").classList.remove("hid");return}
+ const d=$("district").value,w=$("wall").value,r=$("ren").value;
+ const pt=pin||(M.dloc?{lat:M.dloc[d][0],lon:M.dloc[d][1],def:true}:null);
+ const x=[M.D[d],a,rooms,fl==1?0:fl==ft?2:1,ft,2026-y,M.W[w],M.R[r]].concat(M.geo?geoF(pt.lat,pt.lon):[]),s=shap(x);
+ const P=Math.exp(s.full),P0=Math.exp(s.base),sc=Math.abs(s.full-s.base)<1e-9?0:(P-P0)/(s.full-s.base),p=s.phi.map(v=>v*sc);
+ const price=Math.round(P),lo=Math.round(P*Math.exp(M.q[0])),hi=Math.round(P*Math.exp(M.q[1]));
+ last={P,P0,a,d,price,lo,hi,rooms,y,fl,ft,w,r,ppm:P/a,listing:null,phi:[p[0],p[1],p[2],p[3]+p[4],p[5],p[6],p[7]].concat(M.geo?[p[8]]:[]),
+  pt:pt&&{lat:pt.lat,lon:pt.lon,map:!pt.def}};
+ renderResult();initBudget();
+ $("le").textContent="";$("lp").classList.remove("bad");
+ if(String($("lp").value).trim()&&checkListing(true)){}else{$("lv").classList.add("hid");setSum("lp",T(LP_HINT))}
+ pushHistory();if(freeGate()){store.set("ph_free",freeUsed()+1);renderFree()}
+ $("res").classList.remove("hid");$("res").scrollIntoView(SB())};
+// v3.0: отрисовка результата отделена от расчёта, чтобы перерисовывать его при смене языка
+function factorRows(){const l=last;const F=[[T("Район")+": "+TD(l.d),l.phi[0]],[T("Площадь")+": "+l.a+" м²",l.phi[1]],[T("Комнат")+": "+(l.rooms==4?"4+":l.rooms),l.phi[2]],
+  [Tf("Этаж: {a} из {b}",{a:l.fl,b:l.ft}),l.phi[3]],[Tf("Возраст дома: {n} лет",{n:2026-l.y}),l.phi[4]],[T("Стены")+": "+T(l.w),l.phi[5]],[T("Ремонт")+": "+T(l.r),l.phi[6]]];
+ if(l.pt&&l.phi.length>7){const nm=nearMetro(l.pt.lat,l.pt.lon);
+  F.push([Tf(l.pt.map?"Расположение: {c} км до центра, метро «{m}» — {k} км":"Расположение (типичное для района): {c} км до центра, метро «{m}» — {k} км",
+   {c:jr(km(l.pt.lat,l.pt.lon,M.center[0],M.center[1]),1).toLocaleString("ru-RU"),m:T(nm.name),k:jr(nm.km,1).toLocaleString("ru-RU")}),l.phi[7]])}
+ return F.sort((u,v)=>Math.abs(v[1])-Math.abs(u[1]))}
+function renderResult(){const l=last,F=factorRows(),mx=Math.max(...F.map(q=>Math.abs(q[1])));
+ const RG=M.ranges||{area:[20,200],floors_total:[5,25]},wr=[];
+ if(l.a<RG.area[0]||l.a>RG.area[1])wr.push(Tf("Площадь вне основного диапазона обучающих данных ({a}–{b} м²): точность прогноза ниже.",{a:RG.area[0],b:RG.area[1]}));
+ if(l.ft<RG.floors_total[0]||l.ft>RG.floors_total[1])wr.push(Tf("Этажность вне основного диапазона обучающих данных ({a}–{b} этажей): точность прогноза ниже.",{a:RG.floors_total[0],b:RG.floors_total[1]}));
+ $("rw").textContent=wr.join(" ");$("rw").classList.toggle("hid",!wr.length);
+ $("rid").textContent=TD(l.d)+" · "+l.a+" м²";
+ $("rp").textContent=fmt(l.P);$("rs").textContent=fmt(l.P/l.a)+"/м²";$("rb").textContent=fmt(l.P0);
+ $("ri").textContent=fmt(l.P*Math.exp(M.q[0]))+" – "+fmt(l.P*Math.exp(M.q[1]));
+ $("fl").innerHTML=F.map(([n,v])=>{const w=Math.abs(v)/mx*50,c=v>=0?"var(--up)":"var(--dn)";
+  return`<div class="f"><span>${esc(n)}</span><div class="bar"><i style="background:${c};width:${w}%;${v>=0?"left:50%":"right:50%"}"></i></div><em style="color:${c}">${v>=0?"+":"−"}${fmt(Math.abs(v)).replace(" ₸","")}</em></div>`}).join("");
+ setSum("fk",T("Главный фактор")+" — "+F[0][0]+" ("+(F[0][1]>=0?"+":"−")+fmtM(Math.abs(F[0][1]))+")");
+ renderDistrict()}
+$("form").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.tagName!=="BUTTON"){e.preventDefault();$("go").click()}});
+$("again").onclick=()=>{$("res").classList.add("hid");scrollTo({top:0,...SB()})};
+
+// ---------- I-01: проверка цены объявления ----------
+function checkListing(silent){const raw=String($("lp").value).trim(),L=num(raw);let e="";
+ if(!raw)e=T("Укажите цену из объявления в тенге.");
+ else if(!Number.isFinite(L))e=T("Цена объявления — число в тенге, например 45 000 000.");
+ else if(!(L>0&&L<=5e9))e=T("Цена объявления должна быть больше 0 и не выше 5 млрд ₸.");
+ $("le").textContent=e;$("lp").classList.toggle("bad",!!e);
+ if(e){$("lv").classList.add("hid");if(last)last.listing=null;setSum("lp",T(LP_HINT));if(!silent)$("lp").focus();return false}
+ $("lp").value=Math.round(L)===L?L.toLocaleString("ru-RU"):raw;
+ const v=verdict(last.price,last.lo,last.hi,L);last.listing={L,...v};renderListing();return true}
+function vText(v){return v.verdict_code=="above"?Tf("Цена завышена на {n} % — есть смысл торговаться",{n:jr(v.deviation_pct)}):T(v.verdict)}
+function renderListing(){const L=last.listing.L,v=last.listing;
+ const vs=vText(v).split(" — ")[0];setSum("lp",fmtM(L)+" — "+vs.charAt(0).toLowerCase()+vs.slice(1));
+ const min=Math.min(last.lo,L)*.94,max=Math.max(last.hi,L)*1.06,pos=x=>((x-min)/(max-min)*100).toFixed(2)+"%";
+ const col={below:"var(--wa)",fair:"var(--up)",above:"var(--dn)"}[v.verdict_code];
+ const dv=sgn(v.deviation_pct)+" %";
+ $("lv").className="vd "+v.verdict_code;
+ $("lv").innerHTML=`<b id="lvt">${vText(v)}</b><small>${T("Отклонение от прогноза")}: <span id="ld">${dv}</span> · ${fmt(L)} ${T("против прогноза")} ${fmt(last.price)}</small>
+ <div class="sc"><div class="tr"></div><div class="bd" style="left:${pos(last.lo)};width:calc(${pos(last.hi)} - ${pos(last.lo)})"></div><div class="fc" style="left:${pos(last.price)}" title="${T("Прогноз")}"></div><div class="lm" style="left:${pos(L)};background:${col}" title="${T("Цена объявления")}"></div></div>
+ <div class="scl"><span style="left:${pos(last.lo)}">${fmtM(last.lo)}</span><span style="left:${pos(last.hi)}">${fmtM(last.hi)}</span></div>
+ <div class="lg"><span><i style="width:14px;height:8px;border-radius:4px;background:color-mix(in srgb,var(--up) 45%,transparent)"></i>${T("диапазон 90%")}</span><span><i style="width:2px;height:12px;background:var(--ac)"></i>${T("прогноз")} ${fmtM(last.price)}</span><span><i style="width:10px;height:10px;border-radius:50%;background:${col}"></i>${T("цена объявления")}</span></div>`}
+$("lc").onclick=()=>checkListing(false);
+$("lp").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();checkListing(false)}});
+
+// ---------- I-02: сравнение с районом ----------
+function renderDistrict(){const dp=districtPos(last.ppm,last.d),D=M.district_ppm,mx=Math.max(...Object.values(D),last.ppm)*1.04;
+ last.dpos=dp;const dtx=T("Цена за м²")+" "+(jr(Math.abs(dp.diff_pct))==0?T("на уровне среднего по району"):Tf(dp.diff_pct>0?"на {n} % дороже среднего по району":"на {n} % дешевле среднего по району",{n:jr(Math.abs(dp.diff_pct))}));$("dct").textContent=dtx;setSum("dc",dtx);
+ $("dct").style.color=dp.diff_pct>0.5?"var(--dn)":dp.diff_pct<-0.5?"var(--up)":"var(--tx)";
+ $("dca").textContent=T("Ваш объект")+": "+fmt(last.ppm)+"/м² · "+T("среднее по району")+" «"+TD(last.d)+"»: "+fmt(dp.avg_ppm)+"/м²";
+ $("dbars").innerHTML=Object.entries(D).sort((a,b)=>b[1]-a[1]).map(([k,v])=>{const s=k==last.d;
+  return`<div class="db${s?" sel":""}" data-d="${k}"><span>${esc(TD(k))}</span><div class="t"><i style="width:${(v/mx*100).toFixed(1)}%"></i>${s?`<span class="me" style="left:${(last.ppm/mx*100).toFixed(1)}%" title="${T("Ваш объект")}"></span>`:""}</div><em>${Math.round(v/1000).toLocaleString("ru-RU")} ${T("тыс.")}</em></div>`}).join("");
+ $("dcn").textContent=T(M.source==="real"?"Средние рассчитаны моделью по реальным объявлениям и носят ориентировочный характер. Красная отметка — ваш объект.":"Средние рассчитаны моделью на синтетических данных и носят ориентировочный характер. Красная отметка — ваш объект.")}
+
+// ---------- I-06: жилые комплексы под бюджет ----------
+let budget=0,zRooms=0,zShow=8;
+function initBudget(){budget=last.price;zRooms=last.rooms;zShow=8;zNear=false;$("zbi").value="";$("zbe").textContent="";$("zbi").classList.remove("bad");setSlider();renderZ()}
+function setSlider(){const s=$("zs"),est=last.price;let mn=Math.max(5e6,Math.floor(est*.5/1e6)*1e6),mxv=Math.ceil(est*2/1e6)*1e6;
+ if(budget<mn)mn=Math.floor(budget/1e6)*1e6;if(budget>mxv)mxv=Math.ceil(budget/1e6)*1e6;s.min=mn;s.max=mxv;s.step=5e5;s.value=budget}
+function setBudget(b){budget=Math.max(1e6,Math.min(5e9,Math.round(b)));zShow=8;setSlider();renderZ()}
+function zCard(c,num){const nb=c.year&&c.year>=2025,bl=c.year&&c.year>2026,B=c.best,fa=v=>v.toLocaleString(LOC());
+ const more=c.count-1;
+ return`<div class="zi" data-p="${c.min_price}" data-q="${c.max_price}"><div class="zh"><h3>${num&&ZC(c.name)?`<span class="num${num===1?" best":""}">${num}</span>`:""}${T("ЖК")} ${esc(c.name)}${bl?`<span class="tag acc">${T("строится")}</span>`:nb?`<span class="tag">${T("новостройка")}</span>`:""}</h3><span class="sim${c.similarity>=80?" best":""}" title="${T("Насколько квартира похожа на ваш запрос")}">${c.similarity}%</span></div>
+ <div class="pr">${B.price&&c.from_price&&B.price===c.min_price?T("от")+" ":""}${fmtM(B.price)}</div>
+ <div class="bx">${B.rooms==4?"4+":B.rooms} ${T("комн.")} · ${fa(B.area)} м²${B.year?" · "+B.year+" "+T("г."):""}</div>
+ <div class="mt">${esc(TD(c.district))} ${T("р-н")}${more>0?" · "+T("ещё")+" "+more+" "+plural(more,["предложение","предложения","предложений"]):""}</div>
+ <a href="https://2gis.kz/almaty/search/${encodeURIComponent("ЖК "+c.name)}" target="_blank" rel="noopener">${T("Посмотреть на карте")} ↗</a></div>`}
+let zNear=false;
+function renderZ(){if(!last)return;const z=matchComplexes(budget,zRooms,last.d,last.a,last.y);last.zk=z;
+ const dEst=budget-last.price;$("zb").textContent=fmt(budget);
+ $("zr").textContent=(Math.abs(dEst)<1?T("= оценке модели"):(dEst>0?"+":"−")+fmtM(Math.abs(dEst))+" "+T("к оценке"))+" · "+T("ищем от")+" "+fmtM(z.range[0])+" "+T("до")+" "+fmtM(z.range[1]);
+ [...$("zrooms").children].forEach(c=>c.classList.toggle("on",+c.dataset.v===zRooms));
+ const C=z.complexes;$("zht").textContent=T("Район")+": "+TD(last.d);
+ $("zhc").textContent=C.length?T("по сходству с запросом")+": "+last.a+" м², "+last.y+" "+T("г."):"";
+ $("zl").innerHTML=C.slice(0,zShow).map((c,i)=>zCard(c,i+1)).join("");
+ $("zmore").classList.toggle("hid",C.length<=zShow);$("zmore").textContent=T("Показать ещё")+" "+Math.min(8,C.length-zShow);
+ const e=$("ze");if(C.length){e.classList.add("hid")}else{e.classList.remove("hid");
+  e.innerHTML=T("В выбранном районе нет квартир в этом диапазоне")+(zRooms?" "+T("с таким числом комнат"):"")+"."+
+   (z.next_above?`<br>${T("Ближайшее предложение")}: ${T("ЖК")} ${esc(z.next_above.name)}, ${fmtM(z.next_above.price)}. <button class="btn s" id="zup" style="margin-top:8px">${T("Добавить")} ${fmtM(Math.ceil(z.next_above.extra/5e5)*5e5)} ${T("к бюджету")}</button>`:"")+
+   (zRooms?` <button class="btn o s" id="zall" style="margin-top:8px">${T("Показать любые комнаты")}</button>`:"");
+  if($("zup"))$("zup").onclick=()=>setBudget(budget+Math.ceil(z.next_above.extra/5e5)*5e5);if($("zall"))$("zall").onclick=()=>{zRooms=0;renderZ()}}
+ // соседние районы — отдельной кнопкой
+ const N=z.nearby,zn=$("zn");zn.classList.toggle("hid",!z.nearby_districts.length);
+ $("znb").textContent=(zNear?T("Скрыть соседние районы"):T("Показать в соседних районах"))+" ("+N.length+" "+Tc()+")";
+ $("znb").disabled=!N.length&&!zNear;$("znl").classList.toggle("hid",!zNear);
+ $("znt").textContent=T("Рядом")+": "+z.nearby_districts.map(TD).join(", ");$("znc").textContent=N.length?T("по сходству с запросом"):"";
+ $("znz").innerHTML=zNear?N.slice(0,8).map((c,i)=>zCard(c,Math.min(zShow,C.length)+i+1)).join(""):"";
+ renderZMap(C.slice(0,zShow),zNear?N.slice(0,8):[]);
+ setSum("zk",C.length?C.length+" "+T("ЖК в районе")+" "+TD(last.d)+(C[0]?" · "+T("лучшее совпадение")+": "+C[0].name+" ("+C[0].similarity+"%)":""):T("В районе нет вариантов до")+" "+fmtM(budget));
+ const zh=$("zhelp");if(!C.length){zh.classList.add("hid")}else{const have=new Set(C.map(c=>c.name));
+  $("zadd").innerHTML=[1e6,3e6,5e6,1e7].map(d=>{const n=matchComplexes(budget+d,zRooms,last.d,last.a,last.y).complexes.filter(c=>!have.has(c.name)).length;
+   return`<button class="plus" data-d="${d}" data-n="${n}">+${d/1e6} ${T("млн")} (${n?n+" "+T(n%10==1&&n%100!=11?"новый":"новых")+" "+Tc():T("новых нет")})</button>`}).join("");zh.classList.remove("hid")}
+ $("zsrc").textContent=hasK?T("Источники")+": "+K.meta.sources_text+". "+T("Сходство считается по площади, году постройки и цене (метод ближайших соседей). Цены «от» — стартовые цены застройщика; наличие и цену уточняйте у продавца."):T("Каталог объявлений не подключён.")}
+$("znb").onclick=()=>{zNear=!zNear;renderZ()};
+// v3.0: карта «Где купить»: пронумерованные ЖК из списка и точка вашего дома
+const ZC=n=>hasK&&K.meta.coords&&K.meta.coords[n];let ZM=null,ZL=[],ZMK=[];
+function renderZMap(main,near){if(!M.geo||!hasK||!K.meta.coords){$("zmap").classList.add("hid");return}
+ if(!ZM)ZM=makeMap($("zmap"),{tip:i=>{const c=ZMK[i]&&ZL[ZMK[i].zi];if(!c)return"";const B=c.best,p=last&&last.pt&&last.pt.map?last.pt:null;
+  return`<b>${esc(T("ЖК")+" "+c.name)}</b><div class="p">${c.from_price&&B.price===c.min_price?T("от")+" ":""}${fmtM(B.price)}</div>${B.rooms==4?"4+":B.rooms} ${T("комн.")} · ${B.area.toLocaleString(LOC())} м² · ${T("сходство")} ${c.similarity}%`+
+   (p?`<br>${esc(Tf("≈ {k} км от вашего дома",{k:jr(km(p.lat,p.lon,...ZC(c.name)),1).toLocaleString("ru-RU")}))}`:"")+`<br><a href="https://2gis.kz/almaty/search/${encodeURIComponent("ЖК "+c.name)}" target="_blank" rel="noopener">${T("Открыть в 2ГИС")} ↗</a>`}});
+ ZL=[...main,...near];const mk=[];
+ ZL.forEach((c,i)=>{const q=ZC(c.name);if(q)mk.push({lat:q[0],lon:q[1],zi:i,label:String(i+1),cls:i===0?"best":(i>=main.length?"done":""),title:T("ЖК")+" "+c.name})});
+ ZMK=mk;ZM.setMarkers(mk);ZM.setPin(last&&last.pt&&last.pt.map?last.pt:null);
+ const pts=mk.map(m=>[m.lat,m.lon]);if(last&&last.pt)pts.push([last.pt.lat,last.pt.lon]);
+ if(pts.length)ZM.fit(pts,15);else if(last&&last.pt)ZM.center(last.pt.lat,last.pt.lon,13);
+ const miss=ZL.length-mk.length;
+ $("zmcap").textContent=ZL.length?Tf("На карте — {n} из {t} ЖК (номера как в списке){m}.",{n:mk.length,t:ZL.length,m:miss?". "+T("Для остальных нет координат"):""}):""}
+$("zs").oninput=e=>{budget=+e.target.value;zShow=8;renderZ()};
+$("zsteps").onclick=e=>{const b=e.target.closest("button");if(!b)return;const d=+b.dataset.d;setBudget(d?budget+d:last.price)};
+$("zrooms").onclick=e=>{const b=e.target.closest("button");if(!b)return;zRooms=+b.dataset.v;zShow=8;renderZ()};
+$("zmore").onclick=()=>{zShow+=8;renderZ()};
+$("zadd").onclick=e=>{const b=e.target.closest("button");if(!b)return;setBudget(budget+(+b.dataset.d));
+ $("zb").parentNode.scrollIntoView(SB());toast(T("Бюджет")+" "+fmtM(budget)+": "+T("найдено ЖК")+" — "+last.zk.complexes.length)};
+function applyBudget(){const raw=String($("zbi").value).trim(),b=num(raw);let e="";
+ if(!raw)e=T("Укажите бюджет в тенге.");else if(!(b>0&&b<=5e9))e=T("Бюджет должен быть больше 0 и не выше 5 млрд ₸.");
+ $("zbe").textContent=e;$("zbi").classList.toggle("bad",!!e);if(e){$("zbi").focus();return}$("zbi").value=Math.round(b).toLocaleString("ru-RU");setBudget(b)}
+$("zba").onclick=applyBudget;$("zbi").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();applyBudget()}});
+
+// ---------- I-04: история последних 5 оценок ----------
+function histKey(o){return[o.d,o.a,o.rooms,o.y,o.fl,o.ft,o.w,o.r,o.lat,o.lon].join("|")}
+let srvHist=null; // история из аккаунта (если пользователь вошёл)
+function histGet(){return srvHist||store.get("ph_hist",[])}
+function pushHistory(){const it={d:last.d,a:last.a,rooms:last.rooms,y:last.y,fl:last.fl,ft:last.ft,w:last.w,r:last.r,P:last.price,t:Date.now()};
+ if(last.pt&&last.pt.map){it.lat=last.pt.lat;it.lon=last.pt.lon}
+ const nh=[it,...store.get("ph_hist",[]).filter(o=>histKey(o)!==histKey(it))].slice(0,5);store.set("ph_hist",nh);
+ if(user){srvHist=[it,...(srvHist||[]).filter(o=>histKey(o)!==histKey(it))].slice(0,50);api("/api/v1/history",{method:"POST",body:it}).then(loadHist).catch(()=>{})}
+ renderHistory()}
+function histRow(o,i){return`<div class="hi"><div><b>${fmt(o.P)}</b><span>${esc(TD(o.d))} · ${o.a} м² · ${o.rooms==4?"4+":o.rooms} ${T("комн.")} · ${o.fl}/${o.ft} ${T("эт.")} · ${o.y} ${T("г.")} · ${esc(T(o.w))}, ${esc(T(o.r))}</span></div><button class="btn o s hrep" data-i="${i}">${T("Повторить оценку")}</button></div>`}
+function renderHistory(){const h=histGet().slice(0,user?50:5),lock=gated();$("hoff").classList.toggle("hid",apiOK);
+ $("hlock").classList.toggle("hid",!lock);$("hist").classList.toggle("hid",lock||!h.length);$("hemp").classList.toggle("hid",lock||!!h.length);
+ $("hh").textContent=T(user?"История оценок в аккаунте":"Последние оценки (хранятся в этом браузере)");
+ $("hcnt").textContent=h.length;$("t4c").textContent=h.length;$("t4c").classList.toggle("hid",!h.length||lock);
+ $("hl").innerHTML=h.map(histRow).join("");if(user)$("phn").textContent=Tf("Сохранено оценок: {n}",{n:histGet().length})}
+function repeat(o){if(!o)return;tab(1);setPin(o.lat!=null?{lat:o.lat,lon:o.lon}:null,false);$("district").value=o.d;$("area").value=o.a;setRooms(o.rooms);$("year").value=o.y;$("floor").value=o.fl;$("ft").value=o.ft;$("wall").value=o.w;$("ren").value=o.r;$("go").click()}
+$("hl").onclick=e=>{const b=e.target.closest(".hrep");if(b)repeat(histGet()[+b.dataset.i])};
+$("phgo").onclick=()=>tab(7);$("hlog").onclick=()=>tab(6);
+$("hclr").onclick=()=>{store.set("ph_hist",[]);if(user)api("/api/v1/history",{method:"DELETE"}).then(()=>{srvHist=[];renderHistory()}).catch(()=>toast(T("Сервер недоступен")));else renderHistory()};
+// ---------- v3.0: карта для выбора дома ----------
+// Подложка — OpenStreetMap в оформлении OSM France (подписи на русском, без ключа доступа).
+// Если плитка не загрузилась, берётся та же карта с другого сервера (HOT, затем основной OSM).
+// Google Maps, 2ГИС, Яндекс и CARTO для своих карт требуют ключ доступа.
+const TILE=[(z,x,y)=>`https://${"abc"[(x+y)%3]}.tile.openstreetmap.fr/osmfr/${z}/${x}/${y}.png`,
+ (z,x,y)=>`https://${"abc"[(x+y)%3]}.tile.openstreetmap.fr/hot/${z}/${x}/${y}.png`,(z,x,y)=>`https://tile.openstreetmap.org/${z}/${x}/${y}.png`];
+function tileErr(img){const k=+img.dataset.k+1;if(k<TILE.length){img.dataset.k=k;img.src=TILE[k](+img.dataset.z,+img.dataset.x,+img.dataset.y)}}
+const TS=256;
+const ll2p=(la,lo,z)=>{const n=TS*2**z,s=Math.sin(la*Math.PI/180);return[(lo+180)/360*n,(0.5-Math.log((1+s)/(1-s))/(4*Math.PI))*n]};
+const p2ll=(x,y,z)=>{const n=TS*2**z,lo=x/n*360-180,k=Math.PI-2*Math.PI*y/n;return[180/Math.PI*Math.atan(Math.sinh(k)),lo]};
+// Карта-компонент: плитки, станции метро, точка дома (pin) и пронумерованные метки (ЖК, новостройки).
+// o.pick(lat,lon) — что делать при клике по пустому месту; o.tip(i) — HTML подсказки для метки i.
+function makeMap(el,o={}){const S={z:12,cx:0,cy:0,pin:null,mk:[],open:-1};
+ el.classList.add("map");el.innerHTML=`<div class="mt"></div><div class="ml"></div><div class="mtip hid"></div><div class="mz"><button type="button" data-z="1">+</button><button type="button" data-z="-1">−</button></div><div class="mattr">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a></div>`;
+ const L1=el.querySelector(".mt"),L2=el.querySelector(".ml"),TIP=el.querySelector(".mtip");
+ const size=()=>[el.clientWidth||600,el.clientHeight||320];
+ function draw(){const[W,H]=size(),z=S.z,x0=S.cx-W/2,y0=S.cy-H/2,n=2**z;let h="";
+  for(let tx=Math.floor(x0/TS);tx<=Math.floor((x0+W)/TS);tx++)for(let ty=Math.floor(y0/TS);ty<=Math.floor((y0+H)/TS);ty++){if(ty<0||ty>=n)continue;
+   const X=((tx%n)+n)%n;h+=`<img alt="" data-k="0" data-z="${z}" data-x="${X}" data-y="${ty}" onerror="tileErr(this)" src="${TILE[0](z,X,ty)}" style="left:${Math.round(tx*TS-x0)}px;top:${Math.round(ty*TS-y0)}px">`}
+  L1.innerHTML=h;let s="";const P=(la,lo)=>{const[px,py]=ll2p(la,lo,z);return[px-x0,py-y0]};
+  (M.metro||[]).forEach((m,i)=>{const[x,y]=P(m[0],m[1]);s+=`<span class="st" title="${esc(T("метро")+" «"+T(METRO_N[i])+"»")}" style="left:${x}px;top:${y}px"></span>`});
+  S.mk.forEach((m,i)=>{const[x,y]=P(m.lat,m.lon);if(x<-20||y<-20||x>W+20||y>H+20)return;
+   s+=`<button type="button" class="mk ${m.cls||""}${i===S.open?" on":""}" data-i="${i}" title="${esc(m.title||"")}" style="left:${x}px;top:${y}px">${esc(m.label||"")}</button>`});
+  if(S.pin){const[x,y]=P(S.pin.lat,S.pin.lon);s+=`<span class="pin" style="left:${x}px;top:${y}px"><i></i></span>`}
+  L2.innerHTML=s;
+  if(S.open>=0&&S.mk[S.open]&&o.tip){const m=S.mk[S.open],[x,y]=P(m.lat,m.lon);TIP.innerHTML=o.tip(S.open);TIP.classList.remove("hid");
+   TIP.style.left=Math.max(8,Math.min(x-120,W-248))+"px";TIP.style.top=(y>H/2?y-TIP.offsetHeight-16:y+16)+"px"}else TIP.classList.add("hid")}
+ const api={el,center(la,lo,z){S.z=z||S.z;[S.cx,S.cy]=ll2p(la,lo,S.z);draw()},get z(){return S.z},
+  setPin(p){S.pin=p;draw()},setMarkers(mk){S.mk=mk;S.open=-1;draw()},open(i){S.open=i;draw()},redraw:draw,
+  fit(pts,maxZ=15){if(!pts.length)return;const[W,H]=size();let z=maxZ;
+   for(;z>10;z--){const xy=pts.map(p=>ll2p(p[0],p[1],z)),xs=xy.map(a=>a[0]),ys=xy.map(a=>a[1]);if(Math.max(...xs)-Math.min(...xs)<W-70&&Math.max(...ys)-Math.min(...ys)<H-70)break}
+   const xy=pts.map(p=>ll2p(p[0],p[1],z)),xs=xy.map(a=>a[0]),ys=xy.map(a=>a[1]);S.z=z;S.cx=(Math.max(...xs)+Math.min(...xs))/2;S.cy=(Math.max(...ys)+Math.min(...ys))/2;draw()}};
+ let drag=null,moved=false;
+ el.addEventListener("pointerdown",e=>{if(e.target.closest(".mz,.mattr,.mk,.mtip"))return;drag={x:e.clientX,y:e.clientY,cx:S.cx,cy:S.cy};moved=false;el.setPointerCapture(e.pointerId)});
+ el.addEventListener("pointermove",e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>4)moved=true;if(moved){S.cx=drag.cx-dx;S.cy=drag.cy-dy;draw()}});
+ el.addEventListener("pointerup",e=>{if(!drag)return;const r=el.getBoundingClientRect();
+  if(!moved){if(S.open>=0){S.open=-1;draw()}else if(o.pick){const[la,lo]=p2ll(S.cx-r.width/2+(e.clientX-r.left),S.cy-r.height/2+(e.clientY-r.top),S.z);o.pick(la,lo)}}drag=null});
+ el.addEventListener("click",e=>{const b=e.target.closest(".mk");if(b){S.open=+b.dataset.i===S.open?-1:+b.dataset.i;draw();if(o.onMarker&&S.open>=0)o.onMarker(S.open)}
+  const zb=e.target.closest(".mz button");if(zb){const z=Math.min(18,Math.max(10,S.z+ +zb.dataset.z));if(z!==S.z){const[la,lo]=p2ll(S.cx,S.cy,S.z);api.center(la,lo,z)}}});
+ el.addEventListener("wheel",e=>{e.preventDefault();const z=Math.min(18,Math.max(10,S.z+(e.deltaY<0?1:-1)));if(z!==S.z){const[la,lo]=p2ll(S.cx,S.cy,S.z);api.center(la,lo,z)}},{passive:false});
+ if(window.ResizeObserver)new ResizeObserver(()=>draw()).observe(el);
+ return api}
+// форма оценки: точка дома
+let pin=null,FM=null;
+function mapCenter(la,lo,z){FM&&FM.center(la,lo,z)}
+function districtAt(la,lo){const k=Math.floor((la-43)/0.01)+","+Math.floor((lo-76.5)/0.01),i=(M.dgrid||{})[k];return i==null?null:Object.keys(M.D).sort()[i]}
+function setPin(p,auto=true){pin=p;["mclr","mclr2","muse"].forEach(i=>$(i).classList.toggle("hid",!p));$("mgo").textContent=T(p?"Изменить на карте":"Указать на карте");
+ if(FM){FM.setPin(p);if(p&&!auto)FM.center(p.lat,p.lon,Math.max(FM.z,14))}
+ if(p){const nm=nearMetro(p.lat,p.lon),d=districtAt(p.lat,p.lon);if(auto&&d&&d!==$("district").value)$("district").value=d;
+  $("mtxt").innerHTML=Tf("Точка: <b>{c} км</b> до центра, метро «{m}» — <b>{k} км</b>{d}",{c:jr(km(p.lat,p.lon,M.center[0],M.center[1]),1).toLocaleString("ru-RU"),m:esc(T(nm.name)),k:jr(nm.km,1).toLocaleString("ru-RU"),
+   d:d?" · "+esc(Tf("район по карте: {d}",{d:TD(d)})):""})}
+ else $("mtxt").textContent=T("Точка не выбрана — модель возьмёт типичное расположение для района.");
+ $("mtxt2").innerHTML=p?$("mtxt").innerHTML:esc(T("Точка не выбрана. Нажмите на карту, чтобы указать дом."))}
+// v3.0: вкладка «Карта» — выбор дома и слои: ЖК с объявлениями (каталог подбора) и новостройки
+const LAY={zk:true,nb:true};let MAPL=[];
+function zkStats(){if(zkStats.c)return zkStats.c;const o={};if(hasK)for(const it of K.items){const q=o[it.z]||(o[it.z]={n:0,lo:Infinity,hi:0,d:it.d});q.n++;q.lo=Math.min(q.lo,it.p);q.hi=Math.max(q.hi,it.p)}return zkStats.c=o}
+function mapMarkers(){const mk=[];MAPL=[];
+ if(LAY.zk&&hasK&&K.meta.coords){const st=zkStats();for(const [n,c] of Object.entries(K.meta.coords)){const q=st[n];if(!q)continue;MAPL.push({t:"zk",n,q});mk.push({lat:c[0],lon:c[1],cls:"dot",title:T("ЖК")+" "+n})}}
+ if(LAY.nb)for(const x of nbItems())if(x.lat){MAPL.push({t:"nb",x});mk.push({lat:x.lat,lon:x.lon,cls:"dot "+(x.status==="construction"?"nb":"nbd"),title:T("ЖК")+" "+x.name})}
+ FM.setMarkers(mk);
+ $("mlegend").textContent=Tf("Чёрные точки — ЖК с объявлениями о продаже ({a}), оранжевые — строящиеся новостройки, серые — сданные. Нажмите на точку, чтобы увидеть цены.",{a:Object.keys(K.meta&&K.meta.coords||{}).length})}
+function mapTip(i){const m=MAPL[i];if(!m)return"";
+ if(m.t==="zk")return`<b>${esc(T("ЖК")+" "+m.n)}</b><div class="p">${fmtM(m.q.lo)}${m.q.hi>m.q.lo?" – "+fmtM(m.q.hi):""}</div>${esc(TD(m.q.d))} ${T("р-н")} · ${m.q.n} ${esc(plural(m.q.n,["предложение","предложения","предложений"]))}<br><a href="https://2gis.kz/almaty/search/${encodeURIComponent("ЖК "+m.n)}" target="_blank" rel="noopener">${T("Открыть в 2ГИС")} ↗</a>`;
+ const x=m.x;return`<b>${esc(T("ЖК")+" "+x.name)}</b> · ${esc(T(x.status==="construction"?"строится":"сдан"))}`+(x.price_from?`<div class="p">${T("от")} ${fmtM(x.price_from)}</div>`:"")+`${esc(TD(x.district))} ${T("р-н")}${x.deadline?" · "+T(x.status==="construction"?"Сдача":"Сдан")+": "+esc(x.deadline):""}`}
+function openMapTab(){if(!FM)return;FM.redraw();if(!pin&&M.dloc&&!openMapTab.done){const c=M.dloc[$("district").value];if(c)FM.center(c[0],c[1],13)}openMapTab.done=true}
+(function initMap(){if(!M.geo){$("map").closest("section").querySelector(".sub").textContent=T("Карта недоступна.");$("t8").classList.add("hid");document.querySelector(".mapw")?.classList.add("hid");return}
+ FM=makeMap($("map"),{pick:(la,lo)=>{if(la>=43.10&&la<=43.45&&lo>=76.65&&lo<=77.20)setPin({lat:jr(la,5),lon:jr(lo,5)});else toast(T("Точка вне Алматы"))},tip:mapTip});
+ FM.center(43.245,76.905,12);mapMarkers();
+ $("mclr").onclick=$("mclr2").onclick=()=>setPin(null);$("mgo").onclick=()=>tab(8);
+ $("muse").onclick=()=>{tab(1);$("form").scrollIntoView(SB())};
+ $("mlayers").onclick=e=>{const b=e.target.closest("button");if(!b)return;LAY[b.dataset.l]=!LAY[b.dataset.l];b.classList.toggle("on",LAY[b.dataset.l]);mapMarkers()}})();
+$("t8").onclick=()=>tab(8);
+
+// ---------- v3.0: границы ввода из базы объявлений и бесплатные оценки без входа ----------
+const FIELD={area:{lim:()=>LIM.area,int:false,msg:"Площадь должна быть от {a} до {b} м²."},year:{lim:()=>LIM.year,int:true,msg:"Год постройки — целое число от {a} до {b}."},
+ ft:{lim:()=>LIM.floors,int:true,msg:"Этажность дома — целое число от {a} до {b}."},floor:{lim:()=>[1,Math.min(+$("ft").value||LIM.floors[1],LIM.floors[1])],int:true,msg:"Этаж должен быть целым числом и не больше этажности дома."}};
+function checkField(i){const f=FIELD[i],v=+$(i).value,[a,b]=f.lim(),raw=String($(i).value).trim();
+ return(!raw||!(v>=a&&v<=b)||(f.int&&!Number.isInteger(v)))?Tf(f.msg,{a,b}):""}
+for(const i of Object.keys(FIELD)){const el=$(i),[a,b]=FIELD[i].lim();el.min=a;el.max=b;
+ el.addEventListener("keydown",e=>{if(["-","+","e","E"].includes(e.key)||(FIELD[i].int&&[",","."].includes(e.key)))e.preventDefault()});
+ el.addEventListener("input",()=>{if(+el.value<0)el.value=String(Math.abs(+el.value));el.classList.remove("bad")});
+ el.addEventListener("blur",()=>{if(!String(el.value).trim())return;const m=checkField(i);el.classList.toggle("bad",!!m);if(m)$("err").textContent=m;else if($("err").textContent)$("err").textContent=""})}
+$("ft").addEventListener("input",()=>{$("floor").max=Math.min(+$("ft").value||LIM.floors[1],LIM.floors[1])});
+const freeGate=()=>gated(),freeUsed=()=>+store.get("ph_free",0)||0;
+function renderFree(){const el=$("free");if(!freeGate()){el.classList.add("hid");return}const left=Math.max(cfg.free_estimates-freeUsed(),0);
+ el.innerHTML=(left?Tf("Без входа осталось бесплатных оценок: {n} из {m}.",{n:`<b>${left}</b>`,m:cfg.free_estimates}):esc(T("Бесплатные оценки закончились.")))+` <a href="#" id="freel">${esc(T(left?"Войдите, чтобы сохранять историю":"Войдите, чтобы продолжить"))}</a>`;
+ el.classList.remove("hid");$("freel").onclick=ev=>{ev.preventDefault();tab(6)}}
+$("ovfgo").onclick=()=>{$("ovf").classList.add("hid");tab(6)};$("ovfc").onclick=()=>$("ovf").classList.add("hid");
+$("hgo").onclick=goHistory;
+renderHistory();
+
+// ---------- I-05: копирование результата (v2.2: кнопка перенесена под цену) ----------
+function resultText(){const l=last;const lines=["PropTech Platform — "+T("оценка квартиры в Алматы"),
+ T("Параметры")+": "+TD(l.d)+", "+l.a+" м², "+(l.rooms==4?"4+":l.rooms)+" "+T("комн.")+", "+Tf("Этаж: {a} из {b}",{a:l.fl,b:l.ft}).toLowerCase()+", "+l.y+" "+T("г.")+", "+T(l.w)+", "+T(l.r),
+ T("Прогнозная цена")+": "+fmt(l.price)+" ("+fmt(l.ppm)+"/м²)",T("Вероятный диапазон (90%)")+": "+fmt(l.lo)+" – "+fmt(l.hi),
+ l.listing?T("Цена объявления")+": "+fmt(l.listing.L)+" — "+vText(l.listing)+" ("+T("отклонение")+" "+sgn(l.listing.deviation_pct)+" %)":T("Цена объявления: не проверялась"),
+ T("Район")+": "+$("dct").textContent+" ("+fmt(l.dpos.avg_ppm)+"/м²)"];
+ if(l.zk&&l.zk.complexes.length)lines.push(T("Похожие ЖК в районе")+" ("+T("бюджет")+" "+fmt(l.zk.budget)+"): "+l.zk.complexes.slice(0,5).map(c=>c.name+" "+c.similarity+"%").join(", "));
+ lines.push(T("Оценка носит справочный характер."));return lines.join("\n")}
+async function copyText(t){window.__copied=t;try{await navigator.clipboard.writeText(t);return true}catch(e){
+ const ta=document.createElement("textarea");ta.value=t;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();
+ let ok=false;try{ok=document.execCommand("copy")}catch(_){}ta.remove();return ok}}
+$("cp").onclick=async()=>{if(!last)return;const ok=await copyText(resultText());toast(T(ok?"Результат скопирован в буфер обмена":"Не удалось скопировать: браузер запретил доступ к буферу"))};
+
+// ---------- обратная связь об ошибке оценки (СРО4) ----------
+$("rep").onclick=()=>{$("fe").textContent="";$("ep").value="";$("ec").value="";$("em").value="";$("cc").textContent="0/500";$("ov").classList.remove("hid")};
+$("fc").onclick=()=>$("ov").classList.add("hid");
+$("ec").oninput=()=>$("cc").textContent=$("ec").value.length+"/500";
+$("fs").onclick=()=>{const p=+$("ep").value,c=$("ec").value.trim(),m=$("em").value.trim();
+ const fe=T(!(p>0)?"Укажите ожидаемую стоимость (число больше нуля).":!c?"Опишите, что учтено неверно.":!m?"Укажите e-mail для уточнений.":!/^\S+@\S+\.\S+$/.test(m)?"E-mail указан некорректно (пример: name@mail.kz).":"");
+ if(fe){$("fe").textContent=fe;return}
+ api("/api/v1/feedback",{method:"POST",body:{expected_price:p,comment:c,email:m,estimate:last&&last.P}}).catch(()=>{});
+ try{const a=JSON.parse(localStorage.getItem("fb")||"[]");a.push({p,c,m,est:last&&last.P,t:Date.now()});localStorage.setItem("fb",JSON.stringify(a))}catch(e){}
+ $("fe").style.color="var(--up)";$("fe").textContent=T("Спасибо! Сообщение принято и будет использовано при переобучении модели.");setTimeout(()=>{$("ov").classList.add("hid");$("fe").style.color=""},1600)};
+
+// ---------- I-08: «Напишите нам» и соцсети ----------
+$("ws").onclick=()=>{const n=$("wn").value.trim(),c=$("wc").value.trim(),m=$("wm").value.trim();["wn","wc","wm"].forEach(i=>$(i).classList.remove("bad"));
+ let e="",bad=null;if(n.length<2){e=T("Укажите имя (от 2 до 60 символов).");bad="wn"}
+ else if(!(/^\S+@\S+\.\S+$/.test(c)||/^\+?[0-9 ()-]{10,18}$/.test(c))){e=T("Укажите e-mail или телефон (пример: name@mail.kz или +7 700 000 00 00).");bad="wc"}
+ else if(!m){e=T("Напишите сообщение (до 1000 символов).");bad="wm"}
+ $("we").style.color="";$("we").textContent=e;if(e){$(bad).classList.add("bad");$(bad).focus();return}
+ api("/api/v1/contact",{method:"POST",body:{name:n,contact:c,message:m}}).catch(()=>{});
+ const a=store.get("contact",[]);a.push({n,c,m,t:Date.now()});store.set("contact",a);
+ $("we").style.color="var(--up)";$("we").textContent=Tf("Спасибо, {n}! Мы ответим в течение рабочего дня.",{n});["wn","wc","wm"].forEach(i=>$(i).value="")};
+$("soc").onclick=e=>{const a=e.target.closest("a");if(!a)return;e.preventDefault();toast(a.dataset.net+": "+T("страница проекта откроется после публичного запуска"))};
+
+// ================= v3.0: «О модели», индекс рынка, сервер, аккаунт, новостройки, языки =================
+function renderModelTab(){
+ const hm=M.metrics.some(m=>m.mape!=null);
+ $("mt").innerHTML=`<tr><th>${T("Модель")}</th><th>R²</th><th>MAE, ₸</th><th>RMSE, ₸</th>${hm?"<th>MAPE</th>":""}</tr>`+M.metrics.map(m=>`<tr${m.final?' style="font-weight:700"':""}><td>${esc(T(m.name))}${m.final?" ✓":""}</td><td>${m.r2.toFixed(3)}</td><td>${Math.round(m.mae).toLocaleString("ru-RU")}</td><td>${Math.round(m.rmse).toLocaleString("ru-RU")}</td>${hm?`<td>${m.mape.toFixed(1)} %</td>`:""}</tr>`).join("");
+ $("mi").innerHTML=`<b>${T("Данные и метод")}</b><p style="color:var(--mu);margin:6px 0 0">${T(M.info)}</p>`+(M.external?`<p style="color:var(--mu);margin:8px 0 0">${esc(Tf("Проверка на другом источнике: {n} объявлений {src}, которых модель не видела (без точки на карте, расположение — типичное для района): медианная ошибка {m} %, R² = {r}.",{n:M.external.listings,src:T(M.external.sources),m:jr(M.external.median_ape,1).toLocaleString("ru-RU"),r:M.external.r2.toFixed(3)}))}</p>`:"");
+ $("ms").innerHTML=`<b>${T("Подбор жилых комплексов")}</b><p style="color:var(--mu);margin:6px 0 0">${hasK?Tf("Каталог: {n} объявлений в {c} ЖК во всех 8 районах ({src}). Подбор работает методом ближайших соседей (kNN): каждому объявлению считается расстояние до запроса по площади, году постройки и цене, ЖК сортируются от самого похожего. Сначала показывается выбранный район, соседние районы — отдельной кнопкой.",{n:K.meta.listings,c:K.meta.complexes,src:K.meta.sources_text}):T("Каталог объявлений не подключён.")}</p>`}
+// v3.0: индекс рынка считается по реальным объявлениям Krisha.kz и OLX.kz (MK), а не по прогнозам модели
+function renderTicker(){const fin=M.metrics.find(m=>m.final)||M.metrics[0],k=x=>Math.round(x/1000).toLocaleString("ru-RU")+" "+T("тыс.");
+ const hasM=MK&&MK.avg_ppm,rows=[];
+ if(hasM)rows.push([T("Средняя цена м²"),k(MK.avg_ppm)+" ₸","",Tf("Средняя цена квадратного метра по {n} объявлениям {src} о продаже квартир в Алматы (декабрь 2026).",{n:MK.listings.toLocaleString("ru-RU"),src:MK.sources})],
+  [Tf("Дороже всего: {d}",{d:TD(MK.max[0])}),k(MK.max[1])+" ₸","up",T("Район с самой высокой средней ценой квадратного метра по объявлениям.")],
+  [Tf("Доступнее всего: {d}",{d:TD(MK.min[0])}),k(MK.min[1])+" ₸","",T("Район с самой низкой средней ценой квадратного метра по объявлениям.")]);
+ rows.push([T("Объявлений / ЖК"),hasK?K.meta.listings+" / "+K.meta.complexes:"—","",T("Сколько объявлений и жилых комплексов в каталоге, по которому подбираются похожие ЖК.")],
+  [T("Новостроек в разделе"),String(nbItems().length),"",T("Сколько жилых комплексов на вкладке «Новостройки», включая строящиеся.")],
+  [T("Точность модели, R²"),fin.r2.toFixed(3),"",T("Насколько точно модель предсказывает цену на проверочной выборке: 1 — идеально, 0 — не лучше среднего значения.")]);
+ $("tk").innerHTML=rows.map(([a,b,c,t])=>`<div class="tr" tabindex="0" data-tip="${esc(t)}"><span>${esc(a)}</span><b class="${c}">${esc(b)}</b></div>`).join("");
+ $("tkp").textContent=hasM?T("дек. 2026"):"ML v3.0";
+ const cap=hasM?Tf("Цены — по {n} объявлениям {src}, декабрь 2026. Наведите на строку, чтобы узнать, что она означает.",{n:MK.listings.toLocaleString("ru-RU"),src:MK.sources}):"";
+ const show=r=>{document.querySelectorAll("#tk .tr").forEach(x=>x.classList.toggle("on",x===r));$("tkc").textContent=r?r.dataset.tip:cap;$("tkc").classList.toggle("tip",!!r)};
+ show(null);document.querySelectorAll("#tk .tr").forEach(r=>{r.onmouseenter=r.onfocus=()=>show(r);r.onclick=()=>show(r)});
+ $("tk").onmouseleave=()=>{if(!$("tk").contains(document.activeElement))show(null)};
+ $("hpl").textContent=hasK?K.meta.listings+" "+T("объявлений")+" · "+K.meta.complexes+" "+Tc():T("Подбор ЖК")}
+
+// ---------- сервер (FastAPI + SQLite). Если сервера нет (GitHub Pages), сайт работает как раньше ----------
+const onServer=location.protocol.startsWith("http")&&!location.hostname.endsWith("github.io");
+const API=onServer?"":(API_URL||null);
+
+async function api(path,o={}){if(API===null)throw new Error(T("Сервер недоступен"));
+ const h={"Content-Type":"application/json"};if(token)h.Authorization="Bearer "+token;
+ const r=await fetch(API+path,{method:o.method||"GET",headers:h,body:o.body?JSON.stringify(o.body):undefined});
+ let j=null;try{j=await r.json()}catch(e){}
+ if(!r.ok){let m=j&&(j.detail||(j.details&&j.details.join("; ")));if(Array.isArray(m))m=m.map(x=>x.msg).join("; ");throw new Error(m||("HTTP "+r.status))}return j}
+async function initApi(){if(API===null){setApiState();return}
+ try{const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),5000);const r=await fetch(API+"/api/v1/health",{signal:ctl.signal});clearTimeout(t);apiOK=r.ok}catch(e){apiOK=false}
+ setApiState();if(!apiOK)return;
+ try{cfg=Object.assign(cfg,await api("/api/v1/config"))}catch(e){}
+
+ if(token){try{user=(await api("/api/v1/auth/me")).user;await loadHist()}catch(e){token=null;store.set("ph_tok",null);user=null}}
+ try{srvNB=(await api("/api/v1/newbuilds")).items.filter(x=>x.source==="developer")}catch(e){}
+ renderAuthBtn();renderTicker();renderHistory();renderFree();if(!$("p5").classList.contains("hid"))renderNB();if(!$("p6").classList.contains("hid"))renderAccount()}
+function setApiState(){$("apist").innerHTML=`<i class="dot" style="background:${apiOK?"var(--up)":"var(--mu)"}"></i> API: ${apiOK?"online":"offline"}`}
+async function loadHist(){if(!user)return;try{srvHist=(await api("/api/v1/history")).items}catch(e){}renderHistory()}
+function renderAuthBtn(){$("accn").textContent=user?user.name:T("Войти")}
+
+// ---------- аккаунт: вход, регистрация, профиль ----------
+let amode="login";
+$("atabs").onclick=e=>{const b=e.target.closest("button");if(!b)return;amode=b.dataset.m;renderAuthForm()};
+function renderAuthForm(){[...$("atabs").children].forEach(b=>b.classList.toggle("on",b.dataset.m===amode));
+ $("aname").classList.toggle("hid",amode!=="reg");$("arole").classList.toggle("hid",amode!=="reg");
+ $("ago").textContent=T(amode==="reg"?"Зарегистрироваться":"Войти");$("ap").autocomplete=amode==="reg"?"new-password":"current-password";$("aerr").textContent=""}
+function renderAccount(){renderAuthBtn();$("accs").classList.toggle("hid",!!user);$("auth").classList.toggle("hid",!!user);$("prof").classList.toggle("hid",!user);
+ if(!user){renderAuthForm();const off=!apiOK;$("ago").disabled=off;
+  $("aoff").textContent=off?(API_URL&&!onServer?Tf("Вход и регистрация работают в полной версии сайта с сервером: {u}",{u:API_URL}):T("Вход и регистрация работают в полной версии сайта с сервером (python main.py). Без сервера история хранится только в этом браузере.")):"";
+  if(off&&API_URL&&!onServer)$("aoff").innerHTML=esc(T("Вход и регистрация работают в полной версии сайта с сервером:"))+` <a href="${esc(API_URL)}">${esc(API_URL)}</a>`;return}
+ $("pn").textContent=user.name;$("pe").textContent=user.email+" · "+T({buyer:"покупатель",developer:"застройщик",admin:"администратор"}[user.role]||user.role);
+ renderHistory();$("myl").classList.toggle("hid",user.role==="buyer");$("adm").classList.toggle("hid",user.role!=="admin");
+ if(user.role!=="buyer")loadMine();$("ausers").classList.toggle("hid",user.role!=="admin");$("amarket").classList.toggle("hid",user.role!=="admin");
+ if(user.role==="admin"){loadAdmin();loadUsers();loadMarket()}}
+// администратор видит, кто зарегистрирован (покупатели, застройщики) и сводку по базе объявлений
+async function loadUsers(){try{const r=await api("/api/v1/admin/users");
+ $("aucnt").textContent=Tf("Всего: {t} · покупателей: {b} · застройщиков: {d} · администраторов: {a}",{t:r.total,b:r.counts.buyer,d:r.counts.developer,a:r.counts.admin});
+ $("aulist").innerHTML=r.items.map(u=>`<tr><td>${esc(u.name)}</td><td>${esc(u.email)}</td><td>${esc(T({buyer:"покупатель",developer:"застройщик",admin:"администратор"}[u.role]))}</td><td class="n">${u.estimates}</td><td class="n">${u.listings}</td><td class="n">${new Date(u.created*1000).toLocaleDateString("ru-RU")}</td></tr>`).join("")}catch(e){}}
+async function loadMarket(){try{const r=await api("/api/v1/market");
+ $("amk").innerHTML=`<p class="hint" style="margin:4px 0 8px">${esc(Tf("{n} объявлений в базе, средняя цена м² — {p}",{n:r.listings.toLocaleString("ru-RU"),p:fmt(r.avg_ppm)}))}<br>${esc(T("Источники"))}: ${r.by_source.map(x=>esc(x.source)+" — "+x.listings.toLocaleString("ru-RU")).join(" · ")}</p><div class="tw"><table class="ut"><thead><tr><th>${T("Район")}</th><th>${T("Объявлений")}</th><th>${T("Средняя цена м²")}</th></tr></thead><tbody>${r.by_district.map(x=>`<tr><td>${esc(TD(x.district))}</td><td class="n">${x.listings}</td><td class="n">${fmt(x.avg_ppm)}</td></tr>`).join("")}</tbody></table></div>`}catch(e){}}
+$("ago").onclick=async()=>{const n=$("an").value.trim(),em=$("ae").value.trim(),pw=$("ap").value,role=$("ar").value;let e="";
+ if(amode==="reg"&&n.length<2)e=T("Укажите имя (от 2 до 60 символов).");else if(!/^\S+@\S+\.\S+$/.test(em))e=T("E-mail указан некорректно (пример: name@mail.kz).");
+ else if(pw.length<8)e=T("Пароль — не короче 8 символов.");
+ $("aerr").textContent=e;if(e)return;$("ago").disabled=true;
+ try{const r=await api(amode==="reg"?"/api/v1/auth/register":"/api/v1/auth/login",{method:"POST",body:amode==="reg"?{name:n,email:em,password:pw,role}:{email:em,password:pw}});
+  $("ap").value="";await afterLogin(r)}
+ catch(err){$("aerr").textContent=T(err.message)}finally{$("ago").disabled=!apiOK}};
+$("ap").addEventListener("keydown",e=>{if(e.key==="Enter")$("ago").click()});
+// общий шаг после входа: сохранить сессию и перенести оценки из браузера в аккаунт
+async function afterLogin(r){token=r.token;user=r.user;store.set("ph_tok",token);
+ const local=store.get("ph_hist",[]);if(local.length)await api("/api/v1/history/import",{method:"POST",body:{items:local}}).catch(()=>{});
+ await loadHist();renderAccount();renderFree();toast(Tf("Вы вошли как {n}",{n:user.name}))}
+$("aout").onclick=async()=>{try{await api("/api/v1/auth/logout",{method:"POST"})}catch(e){}token=null;user=null;srvHist=null;amode="login";store.set("ph_tok",null);renderHistory();renderAccount();renderFree();toast(T("Вы вышли из аккаунта"))};
+
+// ---------- новостройки ----------
+function nbItems(){const seen=new Set(),out=[];for(const x of [...srvNB,...(NBD.items||[])]){const k=(x.name+"|"+x.district).toLowerCase();if(!seen.has(k)){seen.add(k);out.push(x)}}return out}
+function nbStatus(x){return x.status==="construction"?`<span class="tag acc">${T("строится")}</span>`:`<span class="tag">${T("сдан")}</span>`}
+function renderNB(){const d=$("nbd"),cur=d.value;d.innerHTML=`<option value="">${T("Все районы")}</option>`+Object.keys(M.D).map(k=>`<option value="${k}">${esc(TD(k))}</option>`).join("");d.value=cur;
+ const st=$("nbs").value,ord=$("nbo").value;let L=nbItems().filter(x=>(!d.value||x.district===d.value)&&(!st||x.status===st));
+ const key={deadline:x=>(x.status==="construction"?0:1e4)+(x.deadline_sort||9999),price:x=>x.price_from||9e12,name:x=>x.name.toLowerCase()}[ord];
+ L.sort((a,b)=>{const p=key(a),q=key(b);return p<q?-1:p>q?1:a.name.localeCompare(b.name)});
+ $("nbl").innerHTML=L.map((x,i)=>`<div class="nbi zi"><div class="zh"><h3>${x.lat?`<span class="num${x.status==="construction"?" best":""}">${i+1}</span>`:""}${T("ЖК")} ${esc(x.name)}</h3>${nbStatus(x)}</div>
+  ${x.price_from?`<div class="pr">${T("от")} ${fmtM(x.price_from)}</div>`:""}
+  <div class="bx num" style="font-size:12.5px">${[x.ppm_from?T("от")+" "+Math.round(x.ppm_from/1000).toLocaleString("ru-RU")+" "+T("тыс.")+" ₸/м²":"",x.rooms?x.rooms+" "+T("комн."):"",x.area?x.area+" м²":""].filter(Boolean).join(" · ")}</div>
+  <div class="mt">${esc(TD(x.district))} ${T("р-н")}${x.developer?" · "+esc(x.developer):""}${x.klass?" · "+esc(T(x.klass)):""}</div>
+  ${x.deadline?`<div class="mt">${T(x.status==="construction"?"Сдача":"Сдан")}: <b class="num" style="color:var(--tx);font-weight:500">${esc(x.deadline)}</b></div>`:""}
+  ${x.description?`<div class="mt">${esc(x.description)}</div>`:""}
+  <div class="mt" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:2px">${x.url?`<a href="${esc(/^https?:/.test(x.url)?x.url:"tel:"+x.url.replace(/[^+0-9]/g,""))}" target="_blank" rel="noopener">${T(/^https?:/.test(x.url)?"Источник":"Позвонить")} ↗</a>`:""}<a href="https://2gis.kz/almaty/search/${encodeURIComponent("ЖК "+x.name)}" target="_blank" rel="noopener">${T("На карте")} ↗</a></div>
+  <div class="cap" style="margin:0">${esc(x.source==="developer"?T("Размещено застройщиком, проверено модератором"):x.source_label||x.source||"")}</div></div>`).join("");
+ $("nbe").classList.toggle("hid",!!L.length);renderNBMap(L);
+ $("nbsrc").textContent=T("Источники")+": "+(NBD.meta&&NBD.meta.sources_text||"—")+". "+T("Цены «от» — стартовые цены застройщика; сроки сдачи указаны по данным застройщика и могут измениться.")}
+["nbd","nbs","nbo"].forEach(i=>$(i).onchange=renderNB);
+// v3.0: новостройки на карте (координаты ЖК — по объявлениям kn.kz); оранжевые — строятся, серые — сданы
+let NM=null,NL=[];
+function renderNBMap(L){if(!M.geo){$("nbmap").classList.add("hid");return}
+ if(!NM)NM=makeMap($("nbmap"),{tip:i=>{const x=NL[i];if(!x)return"";return`<b>${esc(T("ЖК")+" "+x.name)}</b> · ${esc(T(x.status==="construction"?"строится":"сдан"))}`+
+  (x.price_from?`<div class="p">${T("от")} ${fmtM(x.price_from)}</div>`:"")+`${esc(TD(x.district))} ${T("р-н")}${x.developer?" · "+esc(x.developer):""}${x.deadline?"<br>"+T(x.status==="construction"?"Сдача":"Сдан")+": "+esc(x.deadline):""}`+
+  (x.url&&/^https?:/.test(x.url)?`<br><a href="${esc(x.url)}" target="_blank" rel="noopener">${T("Источник")} ↗</a>`:"")}});
+ NL=[];const mk=[];L.forEach((x,i)=>{if(x.lat){NL.push(x);mk.push({lat:x.lat,lon:x.lon,label:String(i+1),cls:x.status==="construction"?"best":"done",title:T("ЖК")+" "+x.name})}});
+ NM.setMarkers(mk);if(mk.length)NM.fit(mk.map(m=>[m.lat,m.lon]),14);else NM.center(43.245,76.905,11);
+ $("nbmcap").textContent=Tf("На карте — {n} из {t} ЖК (номера как в списке). Оранжевые — строятся, серые — сданы.",{n:mk.length,t:L.length})}
+
+// ---------- объявления от застройщиков ----------
+function openListing(){if(!user){tab(6);toast(T("Войдите или зарегистрируйтесь как застройщик, чтобы разместить объявление"));return}
+ if(user.role==="buyer"){toast(T("Размещать объявления может только аккаунт застройщика."));return}
+ ["lz","ldv","ldl","lpr","lppm","lrm","lurl","lds"].forEach(i=>{$(i).value="";$(i).classList.remove("bad")});$("lerr").textContent="";$("ovl").classList.remove("hid");$("lz").focus()}
+$("addb").onclick=openListing;$("addb2").onclick=openListing;$("lcan").onclick=()=>$("ovl").classList.add("hid");
+$("lsend").onclick=async()=>{const v=i=>$(i).value.trim(),pr=num(v("lpr")),ppm=v("lppm")?num(v("lppm")):null;let e="",bad=null;
+ ["lz","ldv","ldl","lpr","lppm","lurl"].forEach(i=>$(i).classList.remove("bad"));
+ if(v("lz").length<2){e=T("Укажите название ЖК.");bad="lz"}else if(v("ldv").length<2){e=T("Укажите застройщика.");bad="ldv"}
+ else if($("lst").value==="construction"&&!v("ldl")){e=T("Укажите срок сдачи, например IV кв. 2027.");bad="ldl"}
+ else if(!(pr>0&&pr<=5e9)){e=T("Цена от — число в тенге больше 0 и не выше 5 млрд ₸.");bad="lpr"}
+ else if(ppm!==null&&!(ppm>50000&&ppm<=1e7)){e=T("Цена за м² — число от 50 000 до 10 000 000 ₸.");bad="lppm"}
+ else if(v("lurl").length<5){e=T("Укажите сайт или телефон отдела продаж.");bad="lurl"}
+ $("lerr").textContent=e;if(e){$(bad).classList.add("bad");$(bad).focus();return}
+ try{await api("/api/v1/listings",{method:"POST",body:{name:v("lz"),developer:v("ldv"),district:$("ld").value,status:$("lst").value,deadline:v("ldl")||null,price_from:pr,ppm_from:ppm,rooms:v("lrm")||null,klass:$("lcl").value,url:v("lurl"),description:v("lds")||null}});
+  $("ovl").classList.add("hid");toast(T("Объявление отправлено на проверку модератору"));if(!$("p6").classList.contains("hid"))loadMine()}
+ catch(err){$("lerr").textContent=T(err.message)}};
+const stPill=s=>`<span class="pill ${{pending:"pend",approved:"ok",rejected:"no"}[s]}">${T({pending:"на проверке",approved:"опубликовано",rejected:"отклонено"}[s])}</span>`;
+async function loadMine(){try{const L=(await api("/api/v1/listings/mine")).items;$("mylist").innerHTML=L.length?L.map(x=>`<div class="adm"><div><b>${T("ЖК")} ${esc(x.name)}</b><div class="mt hint" style="margin:0">${esc(TD(x.district))} · ${T("от")} ${fmtM(x.price_from)}</div></div>${stPill(x.status)}</div>`).join(""):`<p class="hint">${T("Объявлений пока нет.")}</p>`}catch(e){}}
+async function loadAdmin(){try{const L=(await api("/api/v1/admin/listings?status=pending")).items;
+ $("admlist").innerHTML=L.length?L.map(x=>`<div class="adm"><div><b>${T("ЖК")} ${esc(x.name)}</b> · ${esc(x.developer)}<div class="hint" style="margin:0">${esc(TD(x.district))} · ${T("от")} ${fmtM(x.price_from)} · ${esc(x.deadline||"")} · ${esc(x.url)}<br>${T("Автор")}: ${esc(x.author_email)}</div></div><div class="row"><button class="btn s" data-id="${x.id}" data-s="approved">${T("Опубликовать")}</button><button class="btn r s" data-id="${x.id}" data-s="rejected">${T("Отклонить")}</button></div></div>`).join(""):`<p class="hint">${T("Новых объявлений на проверке нет.")}</p>`}catch(e){}}
+$("admlist").onclick=async e=>{const b=e.target.closest("button");if(!b)return;try{await api("/api/v1/admin/listings/"+b.dataset.id,{method:"POST",body:{status:b.dataset.s}});
+ toast(T(b.dataset.s==="approved"?"Объявление опубликовано":"Объявление отклонено"));loadAdmin();srvNB=(await api("/api/v1/newbuilds")).items.filter(x=>x.source==="developer");renderTicker()}catch(err){toast(T(err.message))}};
+
+// ---------- языки: статичный текст страницы переводится по словарю, динамичный — перерисовывается ----------
+const STATIC=[],ATTRS=[];
+(function collect(){const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>/[А-Яа-яЁё]/.test(n.nodeValue)&&!n.parentNode.closest("script,style,[data-ih]")?1:2});
+ let n;while(n=w.nextNode())STATIC.push([n,n.nodeValue]);
+ document.querySelectorAll("[data-ih]").forEach(el=>ATTRS.push([el,"innerHTML",el.innerHTML.trim()]));
+ document.querySelectorAll("[placeholder],[title],[aria-label]").forEach(el=>["placeholder","title","aria-label"].forEach(a=>{const v=el.getAttribute(a);if(v&&/[А-Яа-яЁё]/.test(v))ATTRS.push([el,a,v])}))})();
+function applyStatic(){for(const [n,ru] of STATIC){const m=ru.match(/^(\s*)([\s\S]*?)(\s*)$/);n.nodeValue=m[1]+T(m[2])+m[3]}
+ for(const [el,a,ru] of ATTRS){if(a==="innerHTML")el.innerHTML=T(ru);else el.setAttribute(a,T(ru))}
+ document.title=T("PropTech Platform · оценка стоимости квартир в Алматы")}
+function setLang(l){LANG=l;try{localStorage.setItem("ph_lang",l)}catch(e){}document.documentElement.lang=l;
+ [...$("lang").children].forEach(b=>b.classList.toggle("on",b.dataset.l===l));
+ applyStatic();fillSelects();applySec();renderTicker();renderModelTab();renderHistory();renderAuthBtn();renderAuthForm();renderFree();
+ if(last){renderResult();if(last.listing)renderListing();else setSum("lp",T(LP_HINT));renderZ()}
+ if(!$("p5").classList.contains("hid"))renderNB();if(!$("p6").classList.contains("hid"))renderAccount()}
+$("lang").onclick=e=>{const b=e.target.closest("button");if(b&&b.dataset.l!==LANG)setLang(b.dataset.l)};
+renderModelTab();renderTicker();if(LANG!=="ru")setLang(LANG);renderAuthForm();initApi();
+
+</script></body></html>

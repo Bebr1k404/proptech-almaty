@@ -1,0 +1,21 @@
+# Развёртывание PropTech Platform v3.0 на Render: Dashboard → New → Blueprint → выбрать репозиторий GitHub.
+# Сайт и сервер работают по одному адресу https://<имя>.onrender.com (страница, вход, история, база).
+services:
+  - type: web
+    name: proptech-platform
+    runtime: python
+    plan: free
+    region: frankfurt                 # ближайший к Казахстану регион Render
+    buildCommand: pip install fastapi uvicorn pydantic numpy
+    startCommand: python build_html.py && uvicorn main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: PROPTECH_ADMIN_EMAIL      # e-mail администратора (модерация объявлений застройщиков) — ввести при создании
+        sync: false
+      - key: PROPTECH_CORS             # адреса, с которых разрешены запросы к API (GitHub Pages и сам Render)
+        value: https://bebr1k404.github.io
+      - key: PYTHON_VERSION
+        value: 3.11.9
+# Важно: на бесплатном тарифе диск временный — база SQLite (proptech.db) с аккаунтами очищается при перезапуске,
+# новом деплое и «засыпании» сервиса после 15 минут без запросов. Для постоянного хранения нужен платный тариф
+# с диском (Disks → mount path /var/data) и переменная PROPTECH_DB=/var/data/proptech.db.
