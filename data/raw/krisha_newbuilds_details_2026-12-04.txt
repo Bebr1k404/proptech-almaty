@@ -1,0 +1,101 @@
+# Страницы ЖК на Krisha.kz (krisha.kz/complex/show/...), 04.12.2026: застройщик, срок сдачи (последняя очередь), класс жилья.
+# Формат: адрес^застройщик^срок_сдачи^класс
+butameken^BUTA Group^II кв. 2028^комфорт
+kaspii^ТОО SMR-EURASIA^IV кв. 2027^эконом
+appleresidence^Barys Stroy^IV кв. 2025^бизнес
+silverhills^ТОО Көк Бәйтерек, Ген.подрядчик TransMaks^IV кв. 2022^бизнес
+altaicity^DIAL GROUP^II кв. 2027^комфорт
+noblehouse^ТОО "TENACITY"^I кв. 2026^комфорт
+vertexgarden^Vertex AG^IV кв. 2026^бизнес
+diamond^Kusto Home^II кв. 2028^элит
+armancity^SABA GROUP KZ^II кв. 2025^комфорт
+vesper^BAZIS–А^IV кв. 2026^элит
+autograph^AKAS Development^II кв. 2026^элит
+applepark^ТОО Almaty Investment Group Construction^IV кв. 2024^бизнес
+taulan^BAZIS–А^III кв. 2031^комфорт
+aisafi^Magistral-S^II кв. 2025^комфорт
+kamenkapark^Dos Development^IV кв. 2024^комфорт
+parkville^BAZIS–А^I кв. 2029^элит
+munartau^ТОО Integra Construction KZ^IV кв. 2026^комфорт
+7sunury^ТОО «СК Алматау Строй Гарант»^II кв. 2025^комфорт
+parasat^PARASAT II^III кв. 2027^эконом
+esentai-city^AV-Construction ТОО^III кв. 2026^элит
+jibekjoly^BI Group Юг^IV кв. 2027^комфорт
+1stbybi^BI Group Юг^IV кв. 2026^элит
+arenacitypark^BI Group Юг^III кв. 2027^бизнес
+dreamcityart^BI Group Юг^I кв. 2027^комфорт
+arenacitybalance^BI Group Юг^III кв. 2027^комфорт
+dastur^BI Group Юг^I кв. 2027^комфорт
+arenacitylife^BI Group Юг^II кв. 2027^бизнес
+arenacitysport^BI Group Юг^IV кв. 2027^комфорт
+dreamcityfamily^BI Group Юг^IV кв. 2026^комфорт
+biography^BI Group Юг^IV кв. 2025^бизнес
+dreamcityeco^BI Group Юг^IV кв. 2027^комфорт
+tumar^Корпорация ВЕК^II кв. 2025^комфорт
+palladium^Корпорация ВЕК^I кв. 2028^бизнес
+sunnyvillage^Хансеитов Батыр^II кв. 2022^элит
+estet^BAZIS–А^III кв. 2025^бизнес
+neopark^BAZIS–А^III кв. 2027^комфорт
+kosmonavtova^Поток-8^IV кв. 2025^бизнес
+millenium^ТОО ADS Capital^III кв. 2026^элит
+auezovcitypro^BAZIS–А^III кв. 2027^комфорт
+rivieraplus^BAZIS–А^I кв. 2027^комфорт
+satay^ТОО Высотник^II кв. 2026^эконом
+status2^Capital Invest Construction^III кв. 2026^комфорт
+akkent^Алатау Құрылыс Сауда^IV кв. 2026^комфорт
+jandostar^BAZIS–А^III кв. 2027^комфорт
+dreamcitytech^BI Group Юг^IV кв. 2026^бизнес
+elmonte^BI Group Юг^IV кв. 2026^элит
+mangilik^Sensata Group^III кв. 2026^бизнес
+tamgaresidence^BI Group Юг^III кв. 2026^бизнес
+satpaev^BAZIS–А^III кв. 2028^бизнес
+ramssaiahat^Рамс Казахстан^IV кв. 2026^комфорт
+saulet^BI Group Юг^II кв. 2026^комфорт
+klubniydom44^BI Group Юг^IV кв. 2025^элит
+benelux^BAZIS–А^II кв. 2026^элит
+alatown^BI Group Юг^II кв. 2025^бизнес
+butalegend^BUTA Group^II кв. 2025^комфорт
+olympicpark^Sensata Group^III кв. 2026^комфорт
+maximacity^KazSMU^IV кв. 2025^комфорт
+ramsgarden^Рамс Казахстан^III кв. 2025^бизнес
+raafpark^ТОО Raaf Group^IV кв. 2025^бизнес
+whiteresidence^Tau Development^I кв. 2027^бизнес
+nurlydala2^BAZIS–А^I кв. 2027^комфорт
+butafenomen^BUTA Group^III кв. 2025^комфорт
+hayatmeliora^Hayat Construction Group^II кв. 2024^элит
+grandevie^Рамс Казахстан^I кв. 2024^бизнес
+miracle^EPC Group^I кв. 2024^бизнес
+kamila^Aspan Development^IV кв. 2024^комфорт
+atmosfera^ATAMURA GROUP^I кв. 2027^комфорт
+seifullin^Sensata Group^IV кв. 2024^комфорт
+ramscity^Рамс Казахстан^II кв. 2025^комфорт
+alfarabi^BAZIS–А^IV кв. 2024^бизнес
+dostyk^Egemen Company^IV кв. 2024^комфорт
+comfortcity^SABA GROUP KZ^IV кв. 2023^бизнес
+amir^BI Group Юг^I кв. 2024^бизнес
+megapolis^Etasa Construction^II кв. 2022^бизнес
+auezovcity^BAZIS–А^I кв. 2024^комфорт
+harmony2^TOO Verona Remizovka^III кв. 2021^комфорт
+oner^BI Group Юг^III кв. 2024^комфорт
+kdalatau^ТОО BIG FOUR GROUP^I кв. 2021^бизнес
+dolcevitaresidences^ТОО "Ал-Афи Лимитед"^IV кв. 2024^бизнес
+nestgrand^Nest Stroy^IV кв. 2021^комфорт
+famous-town^AQ Invest^IV кв. 2023^комфорт
+rhouse^Etasa Construction^IV кв. 2023^бизнес
+metropole^BAZIS–А^II кв. 2023^бизнес
+ush-konir^KB Development^I кв. 2023^комфорт
+presidentspark^BI Group Юг^III кв. 2024^элит
+nomadcity^Myntas Stroy^III кв. 2023^комфорт
+element^BAZIS–А^IV кв. 2019^комфорт
+jazzkvartal^BAZIS–А^II кв. 2024^комфорт
+posolskiy^РБТ групп^IV кв. 2023^элит
+riviera^BAZIS–А^I кв. 2024^комфорт
+akvarel^BAZIS–А^I кв. 2024^комфорт
+esentai-river-townhouse^AV-Construction ТОО^I кв. 2020^элит
+legenda^BAZIS–А^I кв. 2025^бизнес
+orion-residence^BAZIS–А^IV кв. 2024^бизнес
+gornoe-solnce^Таулы Аспан ЖСК^IV кв. 2017^элит
+miras-park^Halyk Active^IV кв. 2016^элит
+cheh-terracy^Codeco Kazakhstan^III кв. 2015^элит
+esentaj-park^Halyk Актив^II кв. 2015^элит
+tan-nury^Falcon Petroleum^II кв. 2013^элит
